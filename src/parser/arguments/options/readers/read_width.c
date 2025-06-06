@@ -4,8 +4,13 @@
 
 int read_width(zappy_args_t *parser, char **args)
 {
+    int readNumber = 0;
+
     if (!args || !*args || !is_str_num(*args))
         return 0;
-    parser->width = atoi(*args);
+    readNumber = atoi(*args);
+    if (readNumber == 0)
+        return 0;
+    parser->width = readNumber;
     return 1;
 }

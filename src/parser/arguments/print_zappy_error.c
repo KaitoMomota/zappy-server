@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "zappy_arguments.h"
 
 static void print_missing_option(zappy_args_t *args)
@@ -14,6 +15,8 @@ static void print_redefined_option(zappy_args_t *args)
 static void print_wrong_value(zappy_args_t *args)
 {
     fprintf(stderr, "[!] %s%s%s\n", OPTION, args->where, HAS_WRONG_VALUE);
+    fprintf(stderr, "%s\n", strstr(args->where, "-n") ? NO_TEAMS :
+        SHOULD_BE_VALID_NUM);
 }
 
 static void print_unknown_option(zappy_args_t *args)

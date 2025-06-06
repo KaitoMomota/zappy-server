@@ -11,6 +11,9 @@
 
     #define HAS_WRONG_VALUE "' has wrong value."
 
+    #define SHOULD_BE_VALID_NUM "Should be a valid positive non-null number."
+    #define NO_TEAMS "You should atleast include the name of a single team."
+
     #define VALUE_OF "Value of '"
     #define IS_UNDEFINED "' is undefined."
 
