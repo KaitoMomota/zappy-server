@@ -1,8 +1,17 @@
 #include "client.h"
+#include <stdlib.h>
 
 void init_client(client_t *client, int socketId)
 {
     client->socketId = socketId;
     client->next = 0;
     client->prev = 0;
+}
+
+client_t *create_client(int socketId)
+{
+    client_t *client = malloc(sizeof(client_t));
+
+    init_client(client, socketId);
+    return client;
 }
