@@ -24,8 +24,7 @@ struct zappy_args_s {
     int port;
     int width;
     int height;
-    char *firstTeam;
-    char *lastTeam;
+    char **teams;
     int authorizedClients;
     int frequences;
     char *where;

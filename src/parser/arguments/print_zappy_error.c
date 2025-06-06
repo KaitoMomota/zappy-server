@@ -28,10 +28,8 @@ static void print_zappy_args(zappy_args_t *args)
     printf("Height: %d\n", args->height);
     printf("Frequence: %d\n", args->frequences);
     printf("Authorized Client: %d\n", args->authorizedClients);
-    printf("Teams:\n");
-    for (char *firstTeam = args->firstTeam; firstTeam != args->lastTeam + 1; firstTeam++) {
-        printf("%s\n", firstTeam);
-    }
+    for (char **teams = args->teams; *teams; teams++)
+        printf("%s\n", *teams);
 }
 
 void print_zappy_error(zappy_args_t *args)
@@ -52,5 +50,5 @@ void print_zappy_error(zappy_args_t *args)
         default:
             print_zappy_args(args);
             break;
-    }  
+    }
 }

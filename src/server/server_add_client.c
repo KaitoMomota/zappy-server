@@ -11,4 +11,3 @@ int server_add_client(poll_manager_t *poll, client_t **clients, int socketId,
         return 0;
     return poll_add_client(poll, client, flags);
 }
-

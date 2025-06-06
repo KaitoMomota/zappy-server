@@ -37,11 +37,10 @@ int check_options(zappy_args_t *parser, char **args, int argc)
         }
         optionsPresence[optionIndex] = 1;
     }
-    if (!has_all_options(optionsPresence)) {
-        parser->what = MISSING_OPTION;
-        parser->where =
-            options[get_index_first_missing_option(optionsPresence)].optionName;
-        return 0;
-    }
-    return 1;
+    if (has_all_options(optionsPresence))
+        return 1;
+    parser->what = MISSING_OPTION;
+    parser->where = options[get_index_first_missing_option(
+        optionsPresence)].optionName;
+    return 0;
 }

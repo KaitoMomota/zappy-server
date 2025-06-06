@@ -1,7 +1,8 @@
 #include <sys/socket.h>
 #include "poll_manager.h"
 
-int poll_server(poll_manager_t *pollManager, server_t *server, client_t **clients)
+int poll_server(poll_manager_t *pollManager, server_t *server,
+    client_t **clients)
 {
     int otherSocket = accept(server->socketId, 0, 0);
 
