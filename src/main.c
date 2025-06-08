@@ -1,5 +1,30 @@
-#include <zappy_arguments.h>
+#include "zappy_arguments.h"
+#include "server.h"
+#include "poll_manager.h"
+#include "client.h"
 #include <stdio.h>
+
+static int run_server(zappy_args_t *parser)
+{
+    server_t server;
+    client_t *clients;
+    poll_manager_t pollManager;
+
+    init_server(&server);
+    server.port = parser->port;
+    open_server(&server);
+    if (!server.isOpen) {
+        fprintf(stderr, "%s at %d, %s..\n",
+            COULD_NOT_OPEN_SERVER, server.port, ABORTING_STR);
+        return 84;
+    }
+    poll_init(&pollManager);
+    poll_add_server(&pollManager, &server);
+    while (1) {
+        poll_loop(&pollManager, &server, &clients);
+    }
+    return 0;
+}
 
 int main(int argc, char **argv)
 {
@@ -9,5 +34,5 @@ int main(int argc, char **argv)
     check_options(&parser, argv, argc);
     check_options_values(&parser, argv, argc);
     print_zappy_error(&parser);
-    return 0;
+    return parser.what == NO_ERROR ? run_server(&parser) : 84;
 }

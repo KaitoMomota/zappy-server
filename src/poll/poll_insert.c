@@ -17,7 +17,7 @@ static int poll_grow(poll_manager_t *poll)
 
 int poll_insert(poll_manager_t *poll, int socket, short flags)
 {
-    if (poll->pollSize >= poll->pollMaxSize && !poll_grow(poll))
+    if (!poll || (poll->pollSize >= poll->pollMaxSize && !poll_grow(poll)))
         return 0;
     poll->polls[poll->pollSize] = (struct pollfd) {
         .fd = socket,

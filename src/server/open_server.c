@@ -11,7 +11,7 @@ int open_server(server_t *server)
     int optVal = 1;
     struct sockaddr_in params;
 
-    memset(&params, 0, sizeof(struct sockaddr));
+    memset(&params, 0, sizeof(params));
     params.sin_family = AF_INET;
     params.sin_addr.s_addr = INADDR_ANY;
     params.sin_port = htons(server->port);
@@ -23,5 +23,6 @@ int open_server(server_t *server)
     if (listen(serverSocket, SOMAXCONN) == -1)
         return 0;
     server->isOpen = 1;
+    server->socketId = serverSocket;
     return server->isOpen;
 }

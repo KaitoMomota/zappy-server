@@ -1,4 +1,3 @@
-
 #include "client.h"
 
 int remove_client(client_t **clients, client_t *client)
