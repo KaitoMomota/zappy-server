@@ -2,5 +2,9 @@
     #define UTILITARY_H_
 
 int is_str_num(char *str);
+char **str_split(char *str, char *delims);
+int str_has_character(char *str, char c);
+char *strjoin(char *dest, char *src);
+int is_last_char(char *str, char c);
 
 #endif /* !UTILITARY_H_ */
