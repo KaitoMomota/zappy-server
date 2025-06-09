@@ -4,14 +4,23 @@
 #include "client.h"
 #include <stdio.h>
 
+static int assign_zappy_parser_to_server(zappy_args_t *parser,
+    server_t *server)
+{
+    server->port = parser->port;
+    server->teams = parser->teams;
+    server->map.height = parser->height;
+    server->map.width = parser->width;
+}
+
 static int run_server(zappy_args_t *parser)
 {
     server_t server;
-    client_t *clients;
+    client_t *clients = 0;
     poll_manager_t pollManager;
 
     init_server(&server);
-    server.port = parser->port;
+    assign_zappy_parser_to_server(parser, &server);
     open_server(&server);
     if (!server.isOpen) {
         fprintf(stderr, "%s at %d, %s..\n",

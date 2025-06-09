@@ -7,6 +7,10 @@
     #define TERMINATOR_STR "\n"
     #define TERMINATOR_CHAR '\n'
 
+    #define FORWARD_ID 0
+    #define WELCOME_ID 1
+    #define LOGIN_ID 2
+
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
 };

@@ -1,5 +1,7 @@
 #include <string.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include "commands/login_details.h"
 #include "utilitary.h"
 #include "command_list.h"
 
@@ -14,6 +16,24 @@ int unserialise_command(char **commandLine, void *data)
     return 0;
 }
 
+static int execute_team(poll_manager_t *pollManager, server_t *server,
+    client_target_t *target, char *command)
+{
+    login_info_t *loginInfo = create_login_info(server);
+
+    printf("[*] Tried to authenticate with %s..\n",
+        command);
+    for (char **teams = server->teams; *teams; teams++) {
+        if (!strcmp(*teams, command)) {
+            printf("%s\n", "[*] Could authentify !");
+            target->client->isAuthentified = 1;
+            client_send(pollManager, target->client, LOGIN_ID, loginInfo);
+            return 1;
+        }
+    }
+    return 0;
+}
+
 int execute_command(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command)
 {
@@ -23,15 +43,18 @@ int execute_command(poll_manager_t *pollManager, server_t *server,
     void *data = 0;
 
     target->client->buffer = 0;
-    printf("[!] Executing command: %s\n", executeCommand);
     commandLine = str_split(executeCommand, " \t");
+    if (!target->client->isAuthentified)
+        return execute_team(pollManager, server, target, command);
+    printf("[!] Executing command: %s\n", executeCommand);
     if (!unserialise_command(commandLine, &data)) {
         printf("[!] Could not unserialise %s :/\n", executeCommand);
         return 1;
     }
     for (int i = 0; i < COMMAND_SIZE; i++) {
         if (!strcmp(commandLine[0], commands[i].commandName))
-            return commands[i].execute(data, pollManager, server, target);
+            return commands[i].execute ?
+                commands[i].execute(data, pollManager, server, target) : 0;
     }
     return 0;
 }
@@ -46,14 +69,13 @@ int write_commands(poll_manager_t *pollManager, server_t *server,
         toSend = toSend->next) {
         index = get_command_index_by_id(toSend->packetId);
         if (index == -1) {
-            fprintf(stderr, "Could not find packet [%d] to send, skipping..",
+            fprintf(stderr, "Could not find packet [%d] to send, skipping..\n",
                 toSend->packetId);
             continue;
         }
         if (commands[index].serialise(toSend->data, client->socketId) == -1)
             break;
-        if (remove_command_from_queue(client, toSend))
-            free(toSend);
+        remove_command_from_queue(client, toSend);
     }
     return 1;
 }

@@ -6,12 +6,20 @@
 
     #define BUFFER_SIZE 8192
 
+struct map_s {
+    int width;
+    int height;
+};
+typedef struct map_s map_t;
+
 // TODO: Add map
 struct server_s {
     int socketId;
     int port;
     int frequence;
     int isOpen;
+    map_t map;
+    char **teams;
 };
 typedef struct server_s server_t;
 

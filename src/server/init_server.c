@@ -6,4 +6,7 @@ void init_server(server_t *server)
     server->port = 0;
     server->socketId = 0;
     server->isOpen = 0;
+    server->teams = 0;
+    server->map.width = 0;
+    server->map.height = 0;
 }

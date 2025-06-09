@@ -1,5 +1,6 @@
 #include "poll_manager.h"
 
+// IT DOES NOT FREE U IDIOT :)
 int client_send(poll_manager_t *pollManager, client_t *client, int packetId,
     void *data)
 {

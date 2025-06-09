@@ -1,3 +1,4 @@
+#include <unistd.h>
 #include "client.h"
 #include "poll_manager.h"
 
@@ -10,10 +11,11 @@ static void swap_polls(poll_manager_t *poll, int fIndex, int sIndex)
 }
 
 // Magic Tricks :O
-static int poll_remove_by_index(poll_manager_t *poll, int index)
+static int poll_remove_by_index(poll_manager_t *poll, int index, int socketId)
 {
     swap_polls(poll, index, poll->pollSize - 1);
     poll->pollSize--;
+    close(socketId);
     return 1;
 }
 
@@ -27,7 +29,7 @@ int poll_remove_client(poll_manager_t *poll, client_t *client)
     }
     for (int i = 0; i < poll->pollSize; i++) {
         if (poll->polls[i].fd == client->socketId)
-            return poll_remove_by_index(poll, i);
+            return poll_remove_by_index(poll, i, client->socketId);
     }
     return 0;
 }

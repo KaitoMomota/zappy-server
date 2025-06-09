@@ -1,4 +1,5 @@
 #include "client.h"
+#include <stdio.h>
 
 int remove_command_from_queue(client_t *client, command_queue_t *command)
 {

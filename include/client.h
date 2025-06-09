@@ -22,6 +22,8 @@ struct client_s {
     struct client_s *next;
     struct client_s *prev;
     command_queue_t *commandQueue;
+    char *team;
+    int isAuthentified;
     int socketId;
 };
 typedef struct client_s client_t;
