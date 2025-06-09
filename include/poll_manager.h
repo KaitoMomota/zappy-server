@@ -39,6 +39,9 @@ int server_add_client(poll_manager_t *poll, client_t **clients, int socketId,
     short flags);
 int server_remove_client(poll_manager_t *poll, client_t **clients,
     int socketId);
+int client_send(poll_manager_t *pollManager, client_t *client, int packetId,
+    void *data);
+
 
 
 #endif /* !POLL_H_ */

@@ -6,8 +6,11 @@
 
     #define COMMAND_SIZE 1
 
+    #define FORWARD_ID 0
+
 static const command_t commands[COMMAND_SIZE + 1] = {
-    {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute},
+    {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
+        PLAYER_COMMAND, FORWARD_ID},
     {0}
 };
 

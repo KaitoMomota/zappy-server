@@ -7,16 +7,25 @@
     #define TERMINATOR_STR "\n"
     #define TERMINATOR_CHAR '\n'
 
+enum CommandType {
+    ADMIN_COMMAND, PLAYER_COMMAND
+};
+
 struct command_s {
     char *commandName;
-    char *(*serialise)(void *);
+    int (*serialise)(void *, int);
     int (*unserialise)(char **, void *);
     int (*execute)(void *, poll_manager_t *, server_t *, client_target_t *);
+    enum CommandType commandType;
+    int packetId;
 };
 typedef struct command_s command_t;
 
 int execute_command(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command);
 int unserialise_command(char **commandLine, void *data);
+int get_command_index_by_id(int id);
+int write_commands(poll_manager_t *pollManager, server_t *server,
+    client_target_t *target);
 
 #endif /* !COMMAND_H_ */

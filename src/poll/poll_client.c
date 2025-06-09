@@ -38,6 +38,16 @@ static int poll_execute_client_commands(poll_manager_t *pollManager,
     return 1;
 }
 
+static int poll_send_client_commands(poll_manager_t *pollManager,
+    server_t *server, client_target_t *clientTarget)
+{
+    client_t *client = clientTarget->client;
+
+    write_commands(pollManager, server, clientTarget);
+    if (!clientTarget->client->commandQueue)
+        poll_edit_client_flags(pollManager, client, POLLIN);
+}
+
 int poll_client(poll_manager_t *pollManager, server_t *server,
     client_t **clients, client_event_t *clientEvent)
 {
@@ -49,10 +59,12 @@ int poll_client(poll_manager_t *pollManager, server_t *server,
     if (clientEvent->event & POLLIN) {
         readedChars = read(clientEvent->client->socketId, readBuffer,
             BUFFER_SIZE);
-        if (readedChars == 0)
+        if (readedChars == 0 || readedChars == -1)
             return 0;
         rsp = poll_execute_client_commands(pollManager,
             server, &trgt, readBuffer);
     }
+    if (clientEvent->event & POLLOUT)
+        poll_send_client_commands(pollManager, server, &trgt);
     return rsp;
 }

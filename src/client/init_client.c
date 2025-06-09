@@ -7,6 +7,7 @@ void init_client(client_t *client, int socketId)
     client->next = 0;
     client->prev = 0;
     client->buffer = 0;
+    client->commandQueue = 0;
 }
 
 client_t *create_client(int socketId)
