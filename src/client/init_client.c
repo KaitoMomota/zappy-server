@@ -1,6 +1,7 @@
 #include "command.h"
 #include "client.h"
 #include <stdlib.h>
+#include "event_queue.h"
 
 void init_client(client_t *client, int socketId)
 {
@@ -11,6 +12,7 @@ void init_client(client_t *client, int socketId)
     client->isAuthentified = 0;
     client->commandQueue = 0;
     client->team = 0;
+    client->eventQueue = create_event_queue(ONE_BY_ONE);
 }
 
 client_t *create_client(int socketId)

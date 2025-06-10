@@ -14,6 +14,8 @@ struct command_queue_s {
 };
 typedef struct command_queue_s command_queue_t;
 
+typedef struct event_queue_s event_queue_t;
+
 // TODO: Add team
 // TODO: Add position
 // TODO: Add direction
@@ -25,6 +27,7 @@ struct client_s {
     struct client_s *prev;
     command_queue_t *commandQueue;
     team_t *team;
+    event_queue_t *eventQueue;
     int isAuthentified;
     int socketId;
 };
