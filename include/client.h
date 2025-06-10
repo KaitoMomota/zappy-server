@@ -1,6 +1,8 @@
 #ifndef CLIENT_H_
     #define CLIENT_H_
 
+    #include "team.h"
+
     #define LIVE_TIME 126
     #define GUI_NAME "GRAPHIC"
 
@@ -22,7 +24,7 @@ struct client_s {
     struct client_s *next;
     struct client_s *prev;
     command_queue_t *commandQueue;
-    char *team;
+    team_t *team;
     int isAuthentified;
     int socketId;
 };

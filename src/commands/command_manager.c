@@ -23,10 +23,14 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
 
     printf("[*] Tried to authenticate with %s..\n",
         command);
-    for (char **teams = server->teams; *teams; teams++) {
-        if (!strcmp(*teams, command)) {
+    for (team_t **teams = server->teams; *teams; teams++) {
+        if (!strcmp((*teams)->teamName, command) &&
+            (*teams)->remainingConnections > 0) {
             printf("%s\n", "[*] Could authentify !");
             target->client->isAuthentified = 1;
+            target->client->team = *teams;
+            (*teams)->remainingConnections--;
+            loginInfo->clientNum = (*teams)->remainingConnections;
             client_send(pollManager, target->client, LOGIN_ID, loginInfo);
             return 1;
         }

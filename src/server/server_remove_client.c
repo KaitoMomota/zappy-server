@@ -10,6 +10,8 @@ int server_remove_client(poll_manager_t *poll, client_t **clients,
         return 0;
     if (!poll_remove_client(poll, toRemove))
         return 0;
+    if (toRemove->team)
+        toRemove->team->remainingConnections++;
     free(toRemove);
     return 1;
 }

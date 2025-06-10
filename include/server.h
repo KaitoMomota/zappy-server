@@ -1,6 +1,8 @@
 #ifndef SERVER_H_
     #define SERVER_H_
 
+    #include "team.h"
+
     #define COULD_NOT_OPEN_SERVER "Could not open server"
     #define ABORTING_STR "aborting"
 
@@ -19,12 +21,15 @@ struct server_s {
     int frequence;
     int isOpen;
     map_t map;
-    char **teams;
+    team_t **teams;
+    // char **teams;
 };
 typedef struct server_s server_t;
 
 void init_server(server_t *server);
 int open_server(server_t *server);
+
+void init_teams(server_t *teams, char **teamsName, int connectionNumber);
 
 
 #endif /* !SERVER_H_ */

@@ -1,16 +1,19 @@
+#include "utilitary.h"
 #include "zappy_arguments.h"
 #include "server.h"
 #include "poll_manager.h"
 #include "client.h"
+#include <stdlib.h>
 #include <stdio.h>
+#include <unistd.h>
 
 static int assign_zappy_parser_to_server(zappy_args_t *parser,
     server_t *server)
 {
     server->port = parser->port;
-    server->teams = parser->teams;
     server->map.height = parser->height;
     server->map.width = parser->width;
+    init_teams(server, parser->teams, parser->authorizedClients);
 }
 
 static int run_server(zappy_args_t *parser)
