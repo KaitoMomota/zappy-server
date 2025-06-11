@@ -15,7 +15,26 @@ static int assign_zappy_parser_to_server(zappy_args_t *parser,
     server->port = parser->port;
     server->map.height = parser->height;
     server->map.width = parser->width;
+    server->frequence = parser->frequences;
     init_teams(server, parser->teams, parser->authorizedClients);
+}
+
+static void yay(event_data_t *data, poll_manager_t *pm, server_t *server,
+    client_t **clients)
+{
+    printf("Spawning Items :O\n");
+}
+
+static void add_server_events(server_t *server)
+{
+    int spawnEvent = (int)((20.0 / server->frequence) * 1000);
+    event_data_t *data = malloc(sizeof(event_data_t));
+
+    printf("Spawn Event: %d\n", spawnEvent);
+    data->data = 0;
+    data->eventType = ETERNAL;
+    add_event_to_queue(server->serverEvents, (int[2]) {spawnEvent, 0}, &yay,
+        data);
 }
 
 static int run_server(zappy_args_t *parser)
@@ -36,9 +55,9 @@ static int run_server(zappy_args_t *parser)
     poll_init(&pollManager);
     poll_add_server(&pollManager, &server);
     queueManager = server.eventManager;
-    while (1) {
+    add_server_events(&server);
+    while (1)
         poll_loop(&pollManager, &server, &clients, &queueManager);
-    }
     return 0;
 }
 

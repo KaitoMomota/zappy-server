@@ -8,14 +8,15 @@ int add_event_to_queue(event_queue_t *queue, int data[2], void (*eventMethod)
     event_data_t *eventData)
 {
     int inHowMuchTime = data[0];
-    int howManyTimes = data[1];
     event_t *event = malloc(sizeof(event_t));
 
     event->eventMethod = eventMethod;
     event->data = eventData;
     event->executedTimes = event->data->eventType == MAY_HAPPEN_A_FEW_TIME ?
-        howManyTimes : 0;
+        data[1] : 0;
+    event->executed = 0;
     event->executeIn = inHowMuchTime;
+    event->executeInCpy = event->executeIn;
     event->next = 0;
     event->prev = 0;
     if (!queue->event) {

@@ -8,6 +8,8 @@ static void execute_queue(event_queue_t *eventQueue,
             event->eventMethod(event->data, pm, server, clients);
         if (event->executeIn <= 100 && event->data->eventType != ETERNAL)
             remove_event_from_queue(eventQueue, event);
+        if (event->executeIn <= 100 && event->data->eventType == ETERNAL)
+            event->executeIn = event->executeInCpy;
     }
 }
 
