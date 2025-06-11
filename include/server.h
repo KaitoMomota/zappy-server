@@ -8,6 +8,9 @@
 
     #define BUFFER_SIZE 8192
 
+typedef struct event_queue_s event_queue_t;
+typedef struct event_queue_manager_s event_queue_manager_t;
+
 struct map_s {
     int width;
     int height;
@@ -22,7 +25,8 @@ struct server_s {
     int isOpen;
     map_t map;
     team_t **teams;
-    // char **teams;
+    event_queue_manager_t *eventManager;
+    event_queue_t *serverEvents;
 };
 typedef struct server_s server_t;
 

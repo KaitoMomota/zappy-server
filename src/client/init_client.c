@@ -12,7 +12,7 @@ void init_client(client_t *client, int socketId)
     client->isAuthentified = 0;
     client->commandQueue = 0;
     client->team = 0;
-    client->eventQueue = create_event_queue(ONE_BY_ONE);
+    client->eventQueue = 0;
 }
 
 client_t *create_client(int socketId)

@@ -1,9 +1,11 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "event_queue.h"
 #include "commands/login_details.h"
 #include "utilitary.h"
 #include "command_list.h"
+#include "command.h"
 
 int unserialise_command(char **commandLine, void *data)
 {
@@ -14,6 +16,23 @@ int unserialise_command(char **commandLine, void *data)
             return commands[i].unserialise(commandLine, data);
     }
     return 0;
+}
+
+static void yay(event_data_t *data, poll_manager_t *pm, server_t *server,
+    client_t **clients)
+{
+    printf("I got executed :O\n");
+}
+
+// Test Function !
+static void test(poll_manager_t *pm, server_t *server, client_target_t *waw)
+{
+    event_data_t *data = malloc(sizeof(event_data_t));
+
+    data->data = 0;
+    data->eventType = ONE_TIME_THING;
+    add_event_to_queue(waw->client->eventQueue,
+        (int[2]) {7000, 0}, &yay, data);
 }
 
 static int execute_team(poll_manager_t *pollManager, server_t *server,

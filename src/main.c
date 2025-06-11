@@ -1,9 +1,11 @@
+#include "event_queue.h"
 #include "utilitary.h"
 #include "zappy_arguments.h"
 #include "server.h"
 #include "poll_manager.h"
 #include "client.h"
 #include <stdlib.h>
+#include <time.h>
 #include <stdio.h>
 #include <unistd.h>
 
@@ -21,6 +23,7 @@ static int run_server(zappy_args_t *parser)
     server_t server;
     client_t *clients = 0;
     poll_manager_t pollManager;
+    event_queue_manager_t *queueManager = 0;
 
     init_server(&server);
     assign_zappy_parser_to_server(parser, &server);
@@ -32,8 +35,9 @@ static int run_server(zappy_args_t *parser)
     }
     poll_init(&pollManager);
     poll_add_server(&pollManager, &server);
+    queueManager = server.eventManager;
     while (1) {
-        poll_loop(&pollManager, &server, &clients);
+        poll_loop(&pollManager, &server, &clients, &queueManager);
     }
     return 0;
 }

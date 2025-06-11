@@ -19,14 +19,21 @@ typedef struct event_data_s event_data_t;
 
 struct event_s {
     int executedTimes;
-    enum EventType eventType;
+    event_data_t *data;
     void (*eventMethod)(event_data_t *, poll_manager_t *, server_t *,
-        client_target_t *);
+        client_t **);
     int executeIn;
     struct event_s *next;
     struct event_s *prev;
 };
 typedef struct event_s event_t;
+
+struct event_queue_manager_s {
+    event_queue_t *eventQueue;
+    struct event_queue_manager_s *next;
+    struct event_queue_manager_s *prev;
+};
+typedef struct event_queue_manager_s event_queue_manager_t;
 
 struct event_queue_s {
     event_t *event;
@@ -34,11 +41,15 @@ struct event_queue_s {
 };
 typedef struct event_queue_s event_queue_t;
 
-// Data[1] =< How many times (if event type is MAY_HAPPEN_A_FEW_TIME)
 int add_event_to_queue(event_queue_t *queue, int data[2], void (*eventMethod)
-    (event_data_t *, poll_manager_t *, server_t *, client_target_t *),
-    enum EventType type);
-event_queue_t *create_event_queue(enum EventQueueType type);
+    (event_data_t *, poll_manager_t *, server_t *, client_t **),
+    event_data_t *eventData);
+event_queue_t *create_event_queue(event_queue_manager_t **manager,
+    enum EventQueueType type);
 void remove_event_from_queue(event_queue_t *list, event_t *queue);
+event_t *get_closest_event(event_queue_manager_t *eventManager);
+void event_remove_time(event_queue_manager_t *eventManager, int time);
+void events_execute(event_queue_manager_t *eventManager,
+    server_t *server, client_t **clients, poll_manager_t *pm);
 
 #endif /* !EVENT_H_ */

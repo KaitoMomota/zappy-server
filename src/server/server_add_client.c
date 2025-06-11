@@ -13,8 +13,8 @@ int server_add_client(poll_manager_t *poll, client_t **clients, int socketId,
     return poll_add_client(poll, client, flags);
 }
 
-int server_add_client_with_packets(poll_manager_t *poll, client_t **clients,
-    int datas[2], command_queue_t *commands)
+client_t *server_add_client_with_packets(poll_manager_t *poll,
+    client_t **clients, int datas[2], command_queue_t *commands)
 {
     int socketId = datas[0];
     short flags = (short) datas[1];
@@ -28,5 +28,5 @@ int server_add_client_with_packets(poll_manager_t *poll, client_t **clients,
         if (!client_send(poll, client, commands->packetId, commands->data))
             return 0;
     }
-    return 1;
+    return client;
 }

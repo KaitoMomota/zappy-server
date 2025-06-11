@@ -2,19 +2,18 @@
 #include "event_queue.h"
 
 // Data[0] => In how much time it will be executed
-// Data[1] =< How many times (if event type is MAY_HAPPEN_A_FEW_TIME)
+// Data[1] => How many times (if event type is MAY_HAPPEN_A_FEW_TIME)
 int add_event_to_queue(event_queue_t *queue, int data[2], void (*eventMethod)
-    (event_data_t *, poll_manager_t *, server_t *, client_target_t *),
-    enum EventType type)
+    (event_data_t *, poll_manager_t *, server_t *, client_t **),
+    event_data_t *eventData)
 {
     int inHowMuchTime = data[0];
     int howManyTimes = data[1];
-    event_queue_t *newNode = 0;
     event_t *event = malloc(sizeof(event_t));
 
     event->eventMethod = eventMethod;
-    event->eventType = type;
-    event->executedTimes = event->eventType == MAY_HAPPEN_A_FEW_TIME ?
+    event->data = eventData;
+    event->executedTimes = event->data->eventType == MAY_HAPPEN_A_FEW_TIME ?
         howManyTimes : 0;
     event->executeIn = inHowMuchTime;
     event->next = 0;
