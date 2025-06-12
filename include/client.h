@@ -53,6 +53,7 @@ int remove_client_by_fd(client_t **clients, int fd);
 int remove_client(client_t **clients, client_t *client);
 client_t *get_client_by_fd(client_t *clients, int socketId);
 int remove_command_from_queue(client_t *client, command_queue_t *command);
+void clear_client_events(client_t *client);
 
 command_queue_t *init_queue_command(int packetId, void *data);
 
