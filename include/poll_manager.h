@@ -18,6 +18,12 @@ struct poll_manager_s {
 };
 typedef struct poll_manager_s poll_manager_t;
 
+struct server_poll_manager_s {
+    server_t *server;
+    poll_manager_t *pm;
+};
+typedef struct server_poll_manager_s server_poll_manager_t;
+
 struct server_manager_s {
     event_queue_manager_t *eventQueue;
     poll_manager_t *pollManager;

@@ -22,8 +22,16 @@ struct command_s {
     int (*execute)(void *, poll_manager_t *, server_t *, client_target_t *);
     enum CommandType commandType;
     int packetId;
+    int executeTime;
 };
 typedef struct command_s command_t;
+
+struct client_command_s {
+    client_t *client;
+    int commandIndex;
+    void *data;
+};
+typedef struct client_command_s client_command_t;
 
 int execute_command(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command);

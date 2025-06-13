@@ -1,4 +1,5 @@
 #include <unistd.h>
+#include <stdlib.h>
 #include "server.h"
 
 void init_egg(egg_t *egg, map_t *map)

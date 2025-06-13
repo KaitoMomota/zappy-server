@@ -19,23 +19,6 @@ int unserialise_command(char **commandLine, void *data)
     return 0;
 }
 
-static void yay(event_data_t *data, poll_manager_t *pm, server_t *server,
-    client_t **clients)
-{
-    printf("I got executed :O\n");
-}
-
-// Test Function !
-static void test(poll_manager_t *pm, server_t *server, client_target_t *waw)
-{
-    event_data_t *data = malloc(sizeof(event_data_t));
-
-    data->data = 0;
-    data->eventType = ONE_TIME_THING;
-    add_event_to_queue(waw->client->eventQueue,
-        (int[2]) {7000, 0}, &yay, data);
-}
-
 static int execute_team(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command)
 {
@@ -58,28 +41,51 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
     return 0;
 }
 
-int execute_command(poll_manager_t *pollManager, server_t *server,
+int create_execute_command_event(server_poll_manager_t *serverPollManager,
+    client_target_t *target, void *data, int commandIndex)
+{
+    poll_manager_t *pm = serverPollManager->pm;
+    server_t *server = serverPollManager->server;
+    int datas[2] = {0, 0};
+    client_command_t *clientCommand = 0;
+    event_data_t eventData = {0};
+
+    if (commands[commandIndex].executeTime == 0)
+        return commands[commandIndex].execute(data, pm, server, target);
+    datas[0] = time_unit_to_ms(commands[commandIndex].executeTime,
+        server->frequence);
+    clientCommand = malloc(sizeof(client_command_t));
+    clientCommand->client = target->client;
+    clientCommand->commandIndex = commandIndex;
+    clientCommand->data = data;
+    eventData = (event_data_t) {.data = clientCommand,
+        .eventType = ONE_TIME_THING};
+    add_event_to_queue(target->client->eventQueue, datas,
+        &execute_command_handler, &eventData);
+    return 1;
+}
+
+int execute_command(poll_manager_t *pm, server_t *server,
     client_target_t *target, char *command)
 {
     char *executeCommand = target->client->buffer ?
         strjoin(target->client->buffer, command) : command;
     char **commandLine = 0;
     void *data = 0;
+    server_poll_manager_t serverPm = {.pm = pm, .server = server};
 
     target->client->buffer = 0;
     commandLine = str_split(executeCommand, " \t");
     if (!target->client->egg)
-        return execute_team(pollManager, server, target, command);
+        return execute_team(pm, server, target, command);
     printf("[!] Executing command: %s\n", executeCommand);
     if (!unserialise_command(commandLine, &data)) {
         printf("[!] Could not unserialise %s :/\n", executeCommand);
         return 1;
     }
-    for (int i = 0; i < COMMAND_SIZE; i++) {
+    for (int i = 0; i < COMMAND_SIZE; i++)
         if (!strcmp(commandLine[0], commands[i].commandName))
-            return commands[i].execute ?
-                commands[i].execute(data, pollManager, server, target) : 0;
-    }
+            return create_execute_command_event(&serverPm, target, data, i);
     return 0;
 }
 

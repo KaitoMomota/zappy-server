@@ -1,4 +1,5 @@
 #include "server.h"
+#include <stdlib.h>
 
 void create_egg(team_t *team, map_t *map)
 {
