@@ -28,7 +28,7 @@ struct client_s {
     command_queue_t *commandQueue;
     team_t *team;
     event_queue_t *eventQueue;
-    int isAuthentified;
+    egg_t *egg;
     int socketId;
 };
 typedef struct client_s client_t;
@@ -56,5 +56,7 @@ int remove_command_from_queue(client_t *client, command_queue_t *command);
 void clear_client_events(client_t *client);
 
 command_queue_t *init_queue_command(int packetId, void *data);
+
+int affiliate_egg_to_client(team_t *team, client_t *client);
 
 #endif /* !CLIENT_H_ */

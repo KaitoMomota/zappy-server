@@ -9,7 +9,7 @@ void init_client(client_t *client, int socketId)
     client->next = 0;
     client->prev = 0;
     client->buffer = 0;
-    client->isAuthentified = 0;
+    client->egg = 0;
     client->commandQueue = 0;
     client->team = 0;
     client->eventQueue = 0;

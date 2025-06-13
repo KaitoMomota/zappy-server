@@ -45,9 +45,9 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
         command);
     for (team_t **teams = server->teams; *teams; teams++) {
         if (!strcmp((*teams)->teamName, command) &&
-            (*teams)->remainingConnections > 0) {
+            (*teams)->remainingConnections > 0 &&
+            affiliate_egg_to_client(*teams, target->client)) {
             printf("%s\n", "[*] Could authentify !");
-            target->client->isAuthentified = 1;
             target->client->team = *teams;
             (*teams)->remainingConnections--;
             loginInfo->clientNum = (*teams)->remainingConnections;
@@ -68,7 +68,7 @@ int execute_command(poll_manager_t *pollManager, server_t *server,
 
     target->client->buffer = 0;
     commandLine = str_split(executeCommand, " \t");
-    if (!target->client->isAuthentified)
+    if (!target->client->egg)
         return execute_team(pollManager, server, target, command);
     printf("[!] Executing command: %s\n", executeCommand);
     if (!unserialise_command(commandLine, &data)) {

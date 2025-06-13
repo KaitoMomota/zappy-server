@@ -28,5 +28,4 @@ void remove_item_at_tile(map_t *map, tile_t *tile, enum ItemType itemType,
 void set_item_at_tile(map_t *map, tile_t *tile, enum ItemType itemType,
     int howMuch);
 
-
 #endif /* !MAP_H_ */

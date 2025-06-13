@@ -6,11 +6,12 @@
 typedef struct client_s client_t;
 
 struct egg_s {
-    client_t *client;
+    int socketId;
     int xPosition;
     int yPosition;
     enum Direction direction;
     struct egg_s *next;
+    struct egg_s *prev;
 };
 typedef struct egg_s egg_t;
 
