@@ -11,8 +11,8 @@ int add_event_to_queue(event_queue_t *queue, int data[2], void (*eventMethod)
     event_t *event = malloc(sizeof(event_t));
 
     event->eventMethod = eventMethod;
-    event->data = eventData;
-    event->executedTimes = event->data->eventType == MAY_HAPPEN_A_FEW_TIME ?
+    event->data = *eventData;
+    event->executedTimes = event->data.eventType == MAY_HAPPEN_A_FEW_TIME ?
         data[1] : 0;
     event->executed = 0;
     event->executeIn = inHowMuchTime;

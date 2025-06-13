@@ -20,7 +20,7 @@ typedef struct event_data_s event_data_t;
 struct event_s {
     int executedTimes;
     int executed;
-    event_data_t *data;
+    event_data_t data;
     void (*eventMethod)(event_data_t *, poll_manager_t *, server_t *,
         client_t **);
     int executeInCpy;

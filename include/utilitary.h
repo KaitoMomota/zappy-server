@@ -3,6 +3,7 @@
 
     #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
+int time_unit_to_ms(int timeUnit, int frequence);
 int is_str_num(char *str);
 char **str_split(char *str, char *delims);
 int str_has_character(char *str, char c);

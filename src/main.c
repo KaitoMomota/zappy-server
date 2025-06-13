@@ -20,14 +20,12 @@ static int assign_zappy_parser_to_server(zappy_args_t *parser,
 
 static void add_server_events(server_t *server)
 {
-    int spawnEvent = (int)((20.0 / server->frequence) * 1000);
-    event_data_t *data = malloc(sizeof(event_data_t));
+    int spawnEvent = time_unit_to_ms(20, server->frequence);
+    event_data_t data = {.data = 0, .eventType = ETERNAL};
 
     printf("Spawn Event: %d\n", spawnEvent);
-    data->data = 0;
-    data->eventType = ETERNAL;
     add_event_to_queue(server->serverEvents, (int[2]) {spawnEvent, 0},
-    &spawn_items, data);
+    &spawn_items, &data);
 }
 
 static int run_server(zappy_args_t *parser)
