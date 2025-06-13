@@ -2,6 +2,7 @@
     #define SERVER_H_
 
     #include "team.h"
+    #include "map.h"
 
     #define COULD_NOT_OPEN_SERVER "Could not open server"
     #define ABORTING_STR "aborting"
@@ -10,12 +11,6 @@
 
 typedef struct event_queue_s event_queue_t;
 typedef struct event_queue_manager_s event_queue_manager_t;
-
-struct map_s {
-    int width;
-    int height;
-};
-typedef struct map_s map_t;
 
 // TODO: Add map
 struct server_s {

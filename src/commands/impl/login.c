@@ -21,8 +21,3 @@ int login_serialise(void *data, int toWriteIn)
 
     return dprintf(toWriteIn, "%d\n%d %d\n", map->clientNum, map->x, map->y);
 }
-
-int login_unserialise(char **commandLine, void *)
-{
-    return !strcmp(commandLine[0], LOGIN_NAME);
-}

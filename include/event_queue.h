@@ -54,4 +54,8 @@ void event_remove_time(event_queue_manager_t *eventManager, int time);
 void events_execute(event_queue_manager_t *eventManager,
     server_t *server, client_t **clients, poll_manager_t *pm);
 
+/* Server Events */
+void spawn_items(event_data_t *data, poll_manager_t *pm, server_t *server,
+    client_t **clients);
+
 #endif /* !EVENT_H_ */

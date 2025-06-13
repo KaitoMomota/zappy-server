@@ -12,7 +12,8 @@ int unserialise_command(char **commandLine, void *data)
     if (!commandLine || !commandLine[0])
         return 0;
     for (int i = 0; i < COMMAND_SIZE; i++) {
-        if (!strcmp(commandLine[0], commands[i].commandName))
+        if (!strcmp(commandLine[0], commands[i].commandName) &&
+            commands[i].unserialise)
             return commands[i].unserialise(commandLine, data);
     }
     return 0;

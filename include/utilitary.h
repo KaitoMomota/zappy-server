@@ -1,6 +1,8 @@
 #ifndef UTILITARY_H_
     #define UTILITARY_H_
 
+    #define MAX(a, b) ((a) > (b) ? (a) : (b))
+
 int is_str_num(char *str);
 char **str_split(char *str, char *delims);
 int str_has_character(char *str, char c);
