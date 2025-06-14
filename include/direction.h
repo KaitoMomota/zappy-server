@@ -5,9 +5,9 @@
 
 enum Direction {
     UPWARDS = 0,
+    RIGHTWARDS,
     BACKWARDS,
-    LEFTWARDS,
-    RIGHTWARDS
+    LEFTWARDS
 };
 
 #endif /* !DIRECTION_H_ */

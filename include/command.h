@@ -12,6 +12,8 @@
     #define LOGIN_ID 2
     #define OK_ID 3
     #define KO_ID 4
+    #define RIGHT_ID 5
+    #define LEFT_ID 6
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

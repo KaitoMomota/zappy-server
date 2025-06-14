@@ -20,7 +20,7 @@ int forward_execute(void *, poll_manager_t *pm, server_t *server,
     client_t *client = cl->client;
 
     if (client->egg && client->egg->direction == UPWARDS)
-        client->egg->yPosition = client->egg->yPosition == 0 ? 
+        client->egg->yPosition = client->egg->yPosition == 0 ?
             server->map.height - 1 : client->egg->yPosition - 1;
     if (client->egg && client->egg->direction == BACKWARDS)
         client->egg->yPosition = (client->egg->yPosition + 1) %

@@ -7,12 +7,14 @@
     #include "commands/login_details.h"
     #include "commands/ok.h"
     #include "commands/ko.h"
+    #include "commands/right.h"
+    #include "commands/left.h"
 
-    #define COMMAND_SIZE 5
+    #define COMMAND_SIZE 7
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
-        PLAYER_COMMAND, FORWARD_ID, 7},
+        PLAYER_COMMAND, FORWARD_ID, FORWARD_TIME},
     {WELCOME_NAME, &welcome_serialise, 0, 0,
         PLAYER_COMMAND, WELCOME_ID, 0},
     {LOGIN_NAME, &login_serialise, 0, 0,
@@ -21,6 +23,10 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         PLAYER_COMMAND, OK_ID, 0},
     {KO_NAME, &ko_serialise, 0, 0,
         PLAYER_COMMAND, KO_ID, 0},
+    {RIGHT_NAME, &right_serialise, &right_unserialise, &right_execute,
+        PLAYER_COMMAND, RIGHT_ID, RIGHT_TIME},
+    {LEFT_NAME, &left_serialise, &left_unserialise, &left_execute,
+        PLAYER_COMMAND, LEFT_ID, LEFT_TIME},
     {0}
 };
 
