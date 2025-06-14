@@ -10,6 +10,8 @@
     #define FORWARD_ID 0
     #define WELCOME_ID 1
     #define LOGIN_ID 2
+    #define OK_ID 3
+    #define KO_ID 4
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
