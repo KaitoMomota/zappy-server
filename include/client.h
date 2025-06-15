@@ -2,6 +2,7 @@
     #define CLIENT_H_
 
     #include "team.h"
+    #include "item.h"
 
     #define LIVE_TIME 126
     #define GUI_NAME "GRAPHIC"
@@ -16,16 +17,13 @@ typedef struct command_queue_s command_queue_t;
 
 typedef struct event_queue_s event_queue_t;
 
-// TODO: Add team
-// TODO: Add position
-// TODO: Add direction
-// TODO: add level
-// TODO: add inventory
 struct client_s {
     char *buffer;
     struct client_s *next;
     struct client_s *prev;
     command_queue_t *commandQueue;
+    int inventory[ITEM_COUNT];
+    int level;
     team_t *team;
     event_queue_t *eventQueue;
     egg_t *egg;

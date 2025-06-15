@@ -1,7 +1,8 @@
 #include "command.h"
 #include "client.h"
-#include <stdlib.h>
 #include "event_queue.h"
+#include <stdlib.h>
+#include <string.h>
 
 void init_client(client_t *client, int socketId)
 {
@@ -13,6 +14,8 @@ void init_client(client_t *client, int socketId)
     client->commandQueue = 0;
     client->team = 0;
     client->eventQueue = 0;
+    client->level = 1;
+    memset(client->inventory, 0, sizeof(int) * ITEM_COUNT);
 }
 
 client_t *create_client(int socketId)

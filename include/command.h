@@ -14,6 +14,7 @@
     #define KO_ID 4
     #define RIGHT_ID 5
     #define LEFT_ID 6
+    #define CONNECT_NBR_ID 7
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
