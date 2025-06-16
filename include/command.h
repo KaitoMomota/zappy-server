@@ -17,6 +17,7 @@
     #define CONNECT_NBR_ID 7
     #define TAKE_ID 8
     #define SET_ID 9
+    #define FORK_ID 10
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

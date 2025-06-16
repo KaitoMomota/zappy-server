@@ -12,8 +12,9 @@
     #include "commands/connect_nbr.h"
     #include "commands/take.h"
     #include "commands/set.h"
+    #include "commands/fork.h"
 
-    #define COMMAND_SIZE 10
+    #define COMMAND_SIZE 11
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -36,6 +37,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         PLAYER_COMMAND, TAKE_ID, TAKE_TIME},
     {SET_NAME, &set_serialise, &set_unserialise, &set_execute,
         PLAYER_COMMAND, SET_ID, SET_TIME},
+    {FORK_NAME, &fork_serialise, &fork_unserialise, &fork_execute,
+        PLAYER_COMMAND, FORK_ID, FORK_TIME},
     {0}
 };
 

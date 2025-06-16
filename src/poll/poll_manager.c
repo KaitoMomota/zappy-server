@@ -20,7 +20,7 @@ static void execute_poll_client(poll_manager_t *pollManager, server_t *server,
     };
 
     if (!poll_client(pollManager, server, clients, &clientEvent))
-        server_remove_client(pollManager, clients, poll->fd);
+        server_remove_client(server, pollManager, clients, poll->fd);
 }
 
 static void execute_poll_server(poll_manager_t *pollManager, server_t *server,

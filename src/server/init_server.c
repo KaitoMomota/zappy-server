@@ -15,4 +15,5 @@ void init_server(server_t *server)
     server->eventManager = 0;
     server->serverEvents =
         create_event_queue(&server->eventManager, ALL);
+    spawn_items(0, 0, server, 0);
 }
