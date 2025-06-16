@@ -61,8 +61,9 @@ int poll_client(poll_manager_t *pollManager, server_t *server,
             BUFFER_SIZE);
         if (readedChars == 0 || readedChars == -1)
             return 0;
-        rsp = poll_execute_client_commands(pollManager,
-            server, &trgt, readBuffer);
+        if (!poll_execute_client_commands(pollManager,
+            server, &trgt, readBuffer))
+                rsp = client_send(pollManager, trgt.client, KO_ID, 0);
     }
     if (clientEvent->event & POLLOUT)
         poll_send_client_commands(pollManager, server, &trgt);

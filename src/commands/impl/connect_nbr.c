@@ -9,7 +9,7 @@ int connect_nbr_serialise(void *data, int toWriteIn)
     return dprintf(toWriteIn, "%d\n", team->remainingConnections);
 }
 
-int connect_nbr_unserialise(char **commandLine, void *)
+int connect_nbr_unserialise(char **commandLine, void **)
 {
     return !strcmp(commandLine[0], CONNECT_NBR_NAME);
 }

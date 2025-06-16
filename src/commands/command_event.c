@@ -8,6 +8,7 @@ void execute_command_handler(event_data_t *data, poll_manager_t *pm,
     client_target_t target = {.client = clientCommand->client,
         .clients = clients};
 
-    commands[clientCommand->commandIndex].execute(clientCommand->data, pm,
-        server, &target);
+    if (!commands[clientCommand->commandIndex].execute(clientCommand->data, pm,
+        server, &target))
+        client_send(pm, target.client, KO_ID, 0);
 }

@@ -10,8 +10,9 @@
     #include "commands/right.h"
     #include "commands/left.h"
     #include "commands/connect_nbr.h"
+    #include "commands/take.h"
 
-    #define COMMAND_SIZE 8
+    #define COMMAND_SIZE 9
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -30,6 +31,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         PLAYER_COMMAND, LEFT_ID, LEFT_TIME},
     {CONNECT_NBR_NAME, &connect_nbr_serialise, &connect_nbr_unserialise,
         &connect_nbr_execute, PLAYER_COMMAND, CONNECT_NBR_ID, 0},
+    {TAKE_NAME, &take_serialise, &take_unserialise, &take_execute,
+        PLAYER_COMMAND, TAKE_ID, TAKE_TIME},
     {0}
 };
 

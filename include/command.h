@@ -15,6 +15,7 @@
     #define RIGHT_ID 5
     #define LEFT_ID 6
     #define CONNECT_NBR_ID 7
+    #define TAKE_ID 8
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
@@ -23,7 +24,7 @@ enum CommandType {
 struct command_s {
     char *commandName;
     int (*serialise)(void *, int);
-    int (*unserialise)(char **, void *);
+    int (*unserialise)(char **, void **);
     int (*execute)(void *, poll_manager_t *, server_t *, client_target_t *);
     enum CommandType commandType;
     int packetId;

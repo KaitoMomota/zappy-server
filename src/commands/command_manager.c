@@ -81,7 +81,7 @@ int execute_command(poll_manager_t *pm, server_t *server,
     printf("[!] Executing command: %s\n", executeCommand);
     if (!unserialise_command(commandLine, &data)) {
         printf("[!] Could not unserialise %s :/\n", executeCommand);
-        return 1;
+        return 0;
     }
     for (int i = 0; i < COMMAND_SIZE; i++)
         if (!strcmp(commandLine[0], commands[i].commandName))

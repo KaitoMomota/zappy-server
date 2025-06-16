@@ -9,7 +9,7 @@ int left_serialise(void *, int toWriteIn)
     return dprintf(toWriteIn, "%s\n", LEFT_NAME);
 }
 
-int left_unserialise(char **commandLine, void *)
+int left_unserialise(char **commandLine, void **)
 {
     return !strcmp(commandLine[0], LEFT_NAME);
 }

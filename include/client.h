@@ -57,4 +57,11 @@ command_queue_t *init_queue_command(int packetId, void *data);
 
 int affiliate_egg_to_client(team_t *team, client_t *client);
 
+void add_to_inventory(client_t *client, item_type_t itemType,
+    int howMuch);
+int has_in_inventory(client_t *client, item_type_t itemType,
+    int howMuch);
+void remove_from_inventory(client_t *client, item_type_t itemType,
+    int howMuch);
+
 #endif /* !CLIENT_H_ */

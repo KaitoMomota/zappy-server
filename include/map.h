@@ -2,6 +2,7 @@
     #define MAP_H_
 
     #include "item.h"
+    #include "client.h"
 
 struct tile_s {
     int items[ITEM_COUNT];
@@ -27,5 +28,8 @@ void remove_item_at_tile(map_t *map, tile_t *tile, enum ItemType itemType,
     int howMuch);
 void set_item_at_tile(map_t *map, tile_t *tile, enum ItemType itemType,
     int howMuch);
+int has_item_at_tile(tile_t *tile, item_type_t itemType);
+
+tile_t *get_player_tile(map_t *map, client_t *client);
 
 #endif /* !MAP_H_ */
