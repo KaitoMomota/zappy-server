@@ -18,6 +18,8 @@
     #define TAKE_ID 8
     #define SET_ID 9
     #define FORK_ID 10
+    #define EJECT_ID 11
+    #define PUSH_ID 12
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

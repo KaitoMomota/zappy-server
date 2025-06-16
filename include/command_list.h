@@ -13,8 +13,10 @@
     #include "commands/take.h"
     #include "commands/set.h"
     #include "commands/fork.h"
+    #include "commands/eject.h"
+    #include "commands/push.h"
 
-    #define COMMAND_SIZE 11
+    #define COMMAND_SIZE 13
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -39,6 +41,9 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         PLAYER_COMMAND, SET_ID, SET_TIME},
     {FORK_NAME, &fork_serialise, &fork_unserialise, &fork_execute,
         PLAYER_COMMAND, FORK_ID, FORK_TIME},
+    {EJECT_NAME, &eject_serialise, &eject_unserialise, &eject_execute,
+        PLAYER_COMMAND, EJECT_ID, EJECT_TIME},
+    {PUSH_NAME, &push_serialise, 0, 0, PLAYER_COMMAND, PUSH_ID, 0},
     {0}
 };
 
