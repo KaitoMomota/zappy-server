@@ -20,6 +20,7 @@
     #define FORK_ID 10
     #define EJECT_ID 11
     #define PUSH_ID 12
+    #define INVENTORY_ID 13
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

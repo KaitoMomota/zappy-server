@@ -15,8 +15,9 @@
     #include "commands/fork.h"
     #include "commands/eject.h"
     #include "commands/push.h"
+    #include "commands/inventory.h"
 
-    #define COMMAND_SIZE 13
+    #define COMMAND_SIZE 14
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -44,6 +45,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
     {EJECT_NAME, &eject_serialise, &eject_unserialise, &eject_execute,
         PLAYER_COMMAND, EJECT_ID, EJECT_TIME},
     {PUSH_NAME, &push_serialise, 0, 0, PLAYER_COMMAND, PUSH_ID, 0},
+    {INVENTORY_NAME, &inventory_serialise, &inventory_unserialise,
+        &inventory_execute, PLAYER_COMMAND, INVENTORY_ID, INVENTORY_TIME},
     {0}
 };
 
