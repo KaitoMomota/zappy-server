@@ -55,6 +55,10 @@ int eject_execute(void *, poll_manager_t *pm, server_t *server,
             push(cl->client, client, pm, server);
         }
     }
+    for (team_t **teams = server->teams; *teams; teams++) {
+        delete_non_affiliated_eggs_at(server, *teams,
+            cl->client->egg->xPosition, cl->client->egg->yPosition);
+    }
     client_send(pm, cl->client, OK_ID, 0);
     return 1;
 }

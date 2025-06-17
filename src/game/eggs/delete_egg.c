@@ -29,6 +29,7 @@ int delete_egg(server_t *server, egg_t *egg)
     for (team_t **team = server->teams; *team; team++) {
         if (contains_egg(*team, egg)) {
             delete_egg_with_team(*team, egg);
+            (*team)->remainingConnections--;
             return 1;
         }
     }
