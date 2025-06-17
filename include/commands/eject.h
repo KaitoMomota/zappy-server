@@ -4,6 +4,7 @@
     #include "command.h"
 
     #define EJECT_NAME "Eject"
+    #define EJECT_INFO "eject"
     #define EJECT_TIME 7
 
 struct push_event_s {

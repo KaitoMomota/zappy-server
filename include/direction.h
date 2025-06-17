@@ -10,4 +10,6 @@ enum Direction {
     LEFTWARDS
 };
 
+typedef enum Direction direction_t;
+
 #endif /* !DIRECTION_H_ */

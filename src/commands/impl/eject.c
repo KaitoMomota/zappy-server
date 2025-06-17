@@ -1,5 +1,6 @@
 #include "commands/eject.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 int eject_serialise(void *, int toWriteIn)
@@ -14,7 +15,7 @@ int eject_unserialise(char **str, void **)
 
 static int has_same_position(egg_t *firstEgg, egg_t *secondEgg)
 {
-    return firstEgg && secondEgg && 
+    return firstEgg && secondEgg &&
         firstEgg->xPosition == secondEgg->xPosition &&
         firstEgg->yPosition == secondEgg->yPosition;
 }
@@ -22,7 +23,23 @@ static int has_same_position(egg_t *firstEgg, egg_t *secondEgg)
 static void push(client_t *pusher, client_t *victim, poll_manager_t *pm,
     server_t *server)
 {
-    return;
+    push_event_t *pushEvent = malloc(sizeof(push_event_t));
+
+    pushEvent->victim = victim;
+    pushEvent->dir = (pusher->egg->direction + 2) % DIRECTION_COUNT;
+    if (pusher->egg->direction == UPWARDS)
+        victim->egg->yPosition = victim->egg->yPosition == 0 ?
+            server->map.height - 1 : victim->egg->yPosition - 1;
+    if (pusher->egg->direction == BACKWARDS)
+        victim->egg->yPosition = (victim->egg->yPosition + 1) %
+            server->map.height;
+    if (pusher->egg->direction == RIGHTWARDS)
+        victim->egg->xPosition = (victim->egg->xPosition + 1) %
+            server->map.width;
+    if (pusher->egg->direction == LEFTWARDS)
+        victim->egg->xPosition = victim->egg->xPosition == 0 ?
+            server->map.width - 1 : victim->egg->xPosition - 1;
+    client_send(pm, victim, PUSH_ID, pushEvent);
 }
 
 int eject_execute(void *, poll_manager_t *pm, server_t *server,
@@ -33,7 +50,8 @@ int eject_execute(void *, poll_manager_t *pm, server_t *server,
     if (!tile || !cl->client->egg)
         return 0;
     for (client_t *client = *cl->clients; client; client = client->next) {
-        if (client->egg && has_same_position(client->egg, cl->client->egg)) {
+        if (client->egg && has_same_position(client->egg, cl->client->egg)
+            && client != cl->client) {
             push(cl->client, client, pm, server);
         }
     }

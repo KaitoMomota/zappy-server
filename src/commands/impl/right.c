@@ -19,7 +19,7 @@ int right_execute(void *, poll_manager_t *pm, server_t *server,
 {
     client_t *client = cl->client;
 
-    client->egg->direction = client->egg->direction + 1 % DIRECTION_COUNT;
+    client->egg->direction = (client->egg->direction + 1) % DIRECTION_COUNT;
     printf("Client Position: (%d:%d)\n", cl->client->egg->xPosition,
         cl->client->egg->yPosition);
     printf("New Client Direction: (%d)\n", cl->client->egg->direction);
