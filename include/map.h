@@ -4,6 +4,8 @@
     #include "item.h"
     #include "client.h"
 
+typedef struct look_tile_s look_tile_t;
+
 struct tile_s {
     int items[ITEM_COUNT];
 };
@@ -29,6 +31,15 @@ void remove_item_at_tile(map_t *map, tile_t *tile, enum ItemType itemType,
 void set_item_at_tile(map_t *map, tile_t *tile, enum ItemType itemType,
     int howMuch);
 int has_item_at_tile(tile_t *tile, item_type_t itemType);
+
+char *tile_to_string(tile_t *tile, client_t *clients, int x, int y);
+int calculate_tile_string_length(tile_t *tile, client_t *client, int x,
+    int y);
+
+char *tiles_to_string(tile_t **tiles, int size, client_t *clients,
+    look_tile_t *data);
+int calculate_tiles_string_length(tile_t **tiles, int size, client_t *clients,
+    look_tile_t *data);
 
 tile_t *get_player_tile(map_t *map, client_t *client);
 

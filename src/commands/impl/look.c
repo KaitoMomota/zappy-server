@@ -5,28 +5,32 @@
 #include <stdlib.h>
 #include <string.h>
 
+static char *look_tiles_to_string(look_tile_t *obj, map_t *map,
+    client_t *clients)
+{
+    int size = 0;
+    tile_t **tiles = 0;
+    char *toReturn = 0;
+
+    while (obj[size].xPosition != -1)
+        size++;
+    tiles = calloc(size, sizeof(tile_t *));
+    for (int i = 0; i < size; i++)
+        tiles[i] = get_tile_at(map, obj[i].xPosition, obj[i].yPosition);
+    toReturn = tiles_to_string(tiles, size, clients, obj);
+    free(tiles);
+    return toReturn;
+}
+
 int look_serialise(void *data, int toWriteIn)
 {
     look_response_t *lookResponse = data;
     tile_t *tile = 0;
     look_tile_t *obj = lookResponse->tiles;
+    char *toWriteOut = look_tiles_to_string(obj, lookResponse->map,
+        lookResponse->clients);
 
-    for (; (*obj).xPosition != -1; obj++) {
-        printf("%s\n", "==============================");
-        printf("Looking at %d %d\n", (*obj).xPosition, (*obj).yPosition);
-        tile = get_tile_at(lookResponse->map, (*obj).xPosition,
-            (*obj).yPosition);
-        printf("[%s %d, %s %d, %s %d, %s %d, %s %d, %s %d, %s %d]\n",
-        "food", tile->items[FOOD],
-        "linemate", tile->items[LINEMATE],
-        "deraumere", tile->items[DERAUMERE],
-        "sibur", tile->items[SIBUR],
-        "mendiane", tile->items[MENDIANE],
-        "phiras", tile->items[PHIRAS],
-        "thystame", tile->items[THYSTAME]);
-        printf("%s\n", "==============================");
-    }
-    return dprintf(toWriteIn, "%s\n", "Look at console");
+    return dprintf(toWriteIn, "%s\n", toWriteOut);
 }
 
 int look_unserialise(char **command, void **)
@@ -43,13 +47,8 @@ static int my_cool_modulo(int x, int y)
 
 static void init_look_tile(map_t *map, look_tile_t *tile, int x, int y)
 {
-    if (x != -1 && y != -1) {
-        tile->xPosition = my_cool_modulo(x, map->width);
-        tile->yPosition = my_cool_modulo(y, map->height);
-    } else {
-        tile->xPosition = -1;
-        tile->yPosition = -1;
-    }
+    tile->xPosition = my_cool_modulo(x, map->width);
+    tile->yPosition = my_cool_modulo(y, map->height);
 }
 
 static void fill_look_tiles(look_tile_t *c, server_t *serv, client_t *cl,
@@ -62,19 +61,15 @@ static void fill_look_tiles(look_tile_t *c, server_t *serv, client_t *cl,
     int sY = positions[cl->egg->direction][1];
 
     for (int i = 0; i <= cl->level; i++) {
-        init_look_tile(&serv->map, &c[lookIndex], cl->egg->xPosition + i *
-            fX, cl->egg->yPosition + i * fY);
-        lookIndex++;
-        for (int j = 0; j < i; j++) {
-            init_look_tile(&serv->map, &c[lookIndex], cl->egg->xPosition + i *
-                sX + i * fX, cl->egg->yPosition + i * sY + i * fY);
-            lookIndex++;
-            init_look_tile(&serv->map, &c[lookIndex], cl->egg->xPosition - i *
-                sX + i * fX, cl->egg->yPosition - i * sY + i * fY);
+        for (int j = 0; j < 2 * i + 1; j++) {
+            init_look_tile(&serv->map, &c[lookIndex],
+                cl->egg->xPosition + i * fX - i * sX + j * sX,
+                cl->egg->yPosition + i * fY - i * sY + j * sY);
             lookIndex++;
         }
     }
-    init_look_tile(&serv->map, &c[lookIndex], -1, -1);
+    c[lookIndex].xPosition = -1;
+    c[lookIndex].yPosition = -1;
 }
 
 static void send_look(poll_manager_t *pm, server_t *serv,
@@ -84,6 +79,7 @@ static void send_look(poll_manager_t *pm, server_t *serv,
 
     lookResponse->map = &serv->map;
     lookResponse->tiles = lookTiles;
+    lookResponse->clients = *cl->clients;
     client_send(pm, cl->client, LOOK_ID, lookResponse);
 }
 
@@ -99,11 +95,9 @@ int look_execute(void *, poll_manager_t *pm, server_t *serv,
         {-1, 0, 0, 1},
         {0, 1, -1, 0}
     };
-    egg_t *egg = 0;
 
     if (!cl->client || !cl->client->egg)
         return 0;
-    egg = cl->client->egg;
     totalGridcases = (cl->client->level + 1) * (cl->client->level + 1);
     cases = calloc(totalGridcases + 1, sizeof(look_tile_t));
     fill_look_tiles(cases, serv, cl->client, positions);

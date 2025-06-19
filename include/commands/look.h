@@ -15,6 +15,7 @@ typedef struct look_tile_s look_tile_t;
 
 struct look_response_s {
     map_t *map;
+    client_t *clients;
     look_tile_t *tiles;
 };
 typedef struct look_response_s look_response_t;
