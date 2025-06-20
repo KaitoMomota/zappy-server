@@ -1,7 +1,9 @@
 #ifndef UTILITARY_H_
     #define UTILITARY_H_
 
+
     #define MAX(a, b) ((a) > (b) ? (a) : (b))
+    #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 int time_unit_to_ms(int timeUnit, int frequence);
 int is_str_num(char *str);
