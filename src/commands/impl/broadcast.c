@@ -21,79 +21,88 @@ int broadcast_unserialise(char **args, void **arg)
     return 1;
 }
 
-static double scalar_product(int x1, int y1, int x2, int y2)
+static int get_direction_by_normalised_vector(int nx, int ny)
 {
-    double scalarProduct = 0.0;
-
-    scalarProduct += x1 * x2;
-    scalarProduct += y1 * y2;
-    return scalarProduct;
+    if (nx == 0 && ny == -1)
+        return 1;
+    if (nx == -1 && ny == -1)
+        return 2;
+    if (nx == -1 && ny == 0)
+        return 3;
+    if (nx == -1 && ny == 1)
+        return 4;
+    if (nx == 0 && ny == 1)
+        return 5;
+    if (nx == 1 && ny == 1)
+        return 6;
+    if (nx == 1 && ny == 0)
+        return 7;
+    if (nx == 1 && ny == -1)
+        return 8;
+    return -1;
 }
 
-static double calculate_norm(int x, int y)
+static int wrap_coord(int diff, int max)
 {
-    return sqrt(x * x + y * y);
+    if (diff > max / 2)
+        return diff - max;
+    if (diff < - max / 2)
+        return diff + max;
+    return diff;
 }
 
-static double calculate_vector_angle(int x1, int y1, int x2, int y2)
+static int get_broadcast_direction(client_t *e, client_t *t, map_t *map)
 {
-    double scalarProduct = 0.0;
-    double norm1 = 0.0;
-    double norm2 = 0.0;
+    int dx = wrap_coord(e->egg->xPosition - t->egg->xPosition, map->width);
+    int dy = wrap_coord(e->egg->yPosition - t->egg->yPosition, map->height);
+    int nx = 0;
+    int ny = 0;
 
-    if (x1 == 0 && y1 == 0 || x2 == 0 && y2 == 0)
-        return 180.0;
-    scalarProduct = scalar_product(x1, y1, x2, y2);
-    norm1 = calculate_norm(x1, y1);
-    norm2 = calculate_norm(x2, y2);
-    return acos(scalarProduct/(norm1 * norm2)) * (180 / M_PI);
+    if (dx > 0)
+        nx = 1;
+    if (dx < 0)
+        nx = -1;
+    if (dy > 0)
+        ny = 1;
+    if (dy < 0)
+        ny = -1;
+    return get_direction_by_normalised_vector(nx, ny);
 }
 
-static int get_broadcast_direction(client_t *emitter, client_t *target, map_t *map)
+static int are_in_same_position(client_t *c1, client_t *c2)
 {
-    int dx = target->egg->xPosition - emitter->egg->xPosition;
-    int dy = target->egg->yPosition - emitter->egg->yPosition;
-    double minAngle = -1;
-    int direction = 0;
-    double calculatedAngle = 0;
-    int dirs[DIRECTION_COUNT * 2][2] = {{0, -1}, {-1, -1}, {-1, 0}, {-1, 1},
-        {0, 1}, {1, 1}, {1, 0}, {1, -1}};
-
-    if (dx > map->width / 2) dx -= map->width;
-    if (dx < -map->width / 2) dx += map->width;
-    if (dy > map->height / 2) dy -= map->height;
-if (dy < -map->height / 2) dy += map->height;
-    for (int i = 0; i < DIRECTION_COUNT * 2; i++) {
-        calculatedAngle = calculate_vector_angle(dx, dy, dirs[i][0],
-            dirs[i][1]);
-        if (minAngle == -1 || calculatedAngle < minAngle) {
-            minAngle = calculatedAngle;
-            direction = i + 1;
-        }
-    }
-    return direction;
+    return c1->egg && c2->egg && c1->egg->xPosition == c2->egg->xPosition &&
+        c1->egg->yPosition == c2->egg->yPosition;
 }
 
-static void transmit_broadcast(client_t *emitter, client_t *target,
-    char *message, map_t *map, poll_manager_t *pm)
+static broadcast_t *init_broadcast(client_t *emitter, client_t *target,
+    map_t *map, poll_manager_t *pm)
 {
-    int tileIndex = (get_broadcast_direction(emitter, target, map) +
-        2 * target->egg->direction) % 8;
-    broadcast_t *broadcast = malloc(sizeof(broadcast_t));
+    int direction = are_in_same_position(emitter, target) ? 0 :
+        (get_broadcast_direction(emitter, target, map) + 2 *
+        target->egg->direction) % 8;
+    broadcast_t *broadcast = 0;
 
-    broadcast->direction = tileIndex;
-    broadcast->message = message;
-    client_send(pm, target, BROADCAST_ID, broadcast);
+    if (direction == -1)
+        return 0;
+    broadcast = malloc(sizeof(broadcast_t));
+    broadcast->direction = direction;
+    return broadcast;
 }
 
-int broadcast_execute(void *data, poll_manager_t *pm, server_t *serv, client_target_t *cl)
+int broadcast_execute(void *data, poll_manager_t *pm, server_t *serv,
+    client_target_t *cl)
 {
+    broadcast_t *bc = 0;
+
     if (!cl->client->egg)
         return 0;
     for (client_t *client = *cl->clients; client; client = client->next) {
         if (client == cl->client || !client->egg)
             continue;
-        transmit_broadcast(cl->client, client, data, &serv->map, pm);
+        bc = init_broadcast(cl->client, client, &serv->map, pm);
+        bc->message = (char *) data;
+        client_send(pm, client, BROADCAST_ID, bc);
     }
     client_send(pm, cl->client, OK_ID, 0);
     return 1;
