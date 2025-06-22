@@ -50,8 +50,6 @@ int create_execute_command_event(server_poll_manager_t *serverPollManager,
     client_command_t *clientCommand = 0;
     event_data_t eventData = {0};
 
-    if (commands[commandIndex].executeTime == 0)
-        return commands[commandIndex].execute(data, pm, server, target);
     datas[0] = time_unit_to_ms(commands[commandIndex].executeTime,
         server->frequence);
     clientCommand = malloc(sizeof(client_command_t));
@@ -89,14 +87,22 @@ int execute_command(poll_manager_t *pm, server_t *server,
     return 0;
 }
 
+static command_queue_t *get_tail(command_queue_t *queue)
+{
+    while (queue && queue->next)
+        queue = queue->next;
+    return queue;
+}
+
 int write_commands(poll_manager_t *pollManager, server_t *server,
     client_target_t *target)
 {
     client_t *client = target->client;
+    command_queue_t *toDelete = 0;
+    command_queue_t *toSend = get_tail(client->commandQueue);
     int index = 0;
 
-    for (command_queue_t *toSend = client->commandQueue; toSend;
-        toSend = toSend->next) {
+    while (toSend) {
         index = get_command_index_by_id(toSend->packetId);
         if (index == -1) {
             fprintf(stderr, "Could not find packet [%d] to send, skipping..\n",
@@ -105,7 +111,9 @@ int write_commands(poll_manager_t *pollManager, server_t *server,
         }
         if (commands[index].serialise(toSend->data, client->socketId) == -1)
             break;
-        remove_command_from_queue(client, toSend);
+        toDelete = toSend;
+        toSend = toSend->prev;
+        remove_command_from_queue(client, toDelete);
     }
     return 1;
 }
