@@ -18,8 +18,9 @@
     #include "commands/inventory.h"
     #include "commands/look.h"
     #include "commands/broadcast.h"
+    #include "commands/incantation.h"
 
-    #define COMMAND_SIZE 16
+    #define COMMAND_SIZE 18
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -53,6 +54,11 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         PLAYER_COMMAND, LOOK_ID, LOOK_TIME},
     {BROADCAST_NAME, &broadcast_serialise, &broadcast_unserialise,
         &broadcast_execute, PLAYER_COMMAND, BROADCAST_ID, BROADCAST_TIME},
+    {INCANTATION_NAME, &incantation_serialise, &incantation_unserialise,
+        &incantation_execute, PLAYER_COMMAND, INCANTATION_ID,
+        INCANTATION_TIME},
+    {ELEVATION_UNDER_WAY, &elevation_under_way_serialise, 0, 0,
+        PLAYER_COMMAND, ELEVATION_UNDER_WAY_ID, 0},
     {0}
 };
 

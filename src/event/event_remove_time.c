@@ -28,7 +28,8 @@ void event_remove_time(event_queue_manager_t *eventManager, int time)
         currentQueue = eventManager->eventQueue;
         if (!currentQueue)
             break;
-        remove_time_from_queue(eventManager->eventQueue, time);
+        if (!currentQueue->isBlocked)
+            remove_time_from_queue(eventManager->eventQueue, time);
         eventManager = eventManager->next;
     }
 }

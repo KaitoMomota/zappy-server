@@ -1,5 +1,6 @@
 #include "utilitary.h"
 #include "command.h"
+#include "event_queue.h"
 #include "poll_manager.h"
 #include <stdio.h>
 #include <string.h>
@@ -25,6 +26,8 @@ static int poll_execute_client_commands(poll_manager_t *pollManager,
     int rsp = 0;
     char **commands = str_split(readBuffer, TERMINATOR_STR);
 
+    if (clientTarget->client->eventQueue->isBlocked)
+        return 1;
     if (!strcmp(readBuffer, "\n"))
         return execute_command(pollManager, server, clientTarget, "");
     for (int i = 0; commands[i] && i < MAX_COMMAND; i++) {

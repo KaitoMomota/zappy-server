@@ -9,6 +9,7 @@ event_queue_t *create_event_queue(event_queue_manager_t **manager,
 
     queue->queueType = type;
     queue->event = 0;
+    queue->isBlocked = 0;
     newManager->eventQueue = queue;
     newManager->prev = 0;
     newManager->next = 0;

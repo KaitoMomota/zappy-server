@@ -33,7 +33,8 @@ event_t *get_closest_event(event_queue_manager_t *eventManager)
         currentQueue = eventManager->eventQueue;
         if (!currentQueue)
             break;
-        get_closest_event_in_queue(eventManager->eventQueue, &foundEvent);
+        if (!currentQueue->isBlocked)
+            get_closest_event_in_queue(eventManager->eventQueue, &foundEvent);
         eventManager = eventManager->next;
     }
     return foundEvent;

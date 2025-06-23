@@ -31,6 +31,7 @@ void remove_item_at_tile(map_t *map, tile_t *tile, enum ItemType itemType,
 void set_item_at_tile(map_t *map, tile_t *tile, enum ItemType itemType,
     int howMuch);
 int has_item_at_tile(tile_t *tile, item_type_t itemType);
+int get_item_count_at_tile(tile_t *tile, item_type_t itemType);
 
 char *tile_to_string(tile_t *tile, client_t *clients, int x, int y);
 int calculate_tile_string_length(tile_t *tile, client_t *client, int x,

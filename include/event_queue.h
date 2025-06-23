@@ -40,6 +40,7 @@ typedef struct event_queue_manager_s event_queue_manager_t;
 struct event_queue_s {
     event_t *event;
     enum EventQueueType queueType;
+    int isBlocked;
 };
 typedef struct event_queue_s event_queue_t;
 
@@ -53,6 +54,8 @@ event_t *get_closest_event(event_queue_manager_t *eventManager);
 void event_remove_time(event_queue_manager_t *eventManager, int time);
 void events_execute(event_queue_manager_t *eventManager,
     server_t *server, client_t **clients, poll_manager_t *pm);
+void lock_event_queue(event_queue_t *queue);
+void unlock_event_queue(event_queue_t *queue);
 
 /* Server Events */
 void spawn_items(event_data_t *data, poll_manager_t *pm, server_t *server,

@@ -23,6 +23,8 @@
     #define INVENTORY_ID 13
     #define LOOK_ID 14
     #define BROADCAST_ID 15
+    #define INCANTATION_ID 16
+    #define ELEVATION_UNDER_WAY_ID 17
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

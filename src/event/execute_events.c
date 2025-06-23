@@ -45,7 +45,8 @@ void events_execute(event_queue_manager_t *eventManager,
         currentQueue = eventManager->eventQueue;
         if (!currentQueue)
             break;
-        execute_queue(eventManager->eventQueue, server, clients, pm);
+        if (!currentQueue->isBlocked)
+            execute_queue(eventManager->eventQueue, server, clients, pm);
         eventManager = eventManager->next;
     }
 }

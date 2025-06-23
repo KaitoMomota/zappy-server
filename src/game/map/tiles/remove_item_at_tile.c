@@ -4,6 +4,9 @@
 void remove_item_at_tile(map_t *map, tile_t *tile, item_type_t itemType,
     int howMuch)
 {
-    tile->items[itemType] -= MAX(howMuch, 0);
-    map->totalItems[itemType] -= MAX(howMuch, 0);
+    int available = tile->items[itemType];
+    int toRemove = (howMuch > available) ? available : howMuch;
+
+    tile->items[itemType] -= toRemove;
+    map->totalItems[itemType] -= toRemove;
 }
