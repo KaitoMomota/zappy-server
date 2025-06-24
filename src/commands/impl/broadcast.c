@@ -1,5 +1,6 @@
 #include "utilitary.h"
 #include "commands/broadcast.h"
+#include "commands/pbc.h"
 #include <string.h>
 #include <math.h>
 #include <stdlib.h>
@@ -90,6 +91,16 @@ static broadcast_t *init_broadcast(client_t *emitter, client_t *target,
     return broadcast;
 }
 
+static void inform_gui(server_t *server, poll_manager_t *pm,
+    client_target_t *cl, char *message)
+{
+    pbc_t *pbc = malloc(sizeof(pbc_t));
+
+    pbc->emitter = cl->client;
+    pbc->message = message;
+    gui_send(pm, server, PBC_ID, pbc);
+}
+
 int broadcast_execute(void *data, poll_manager_t *pm, server_t *serv,
     client_target_t *cl)
 {
@@ -105,5 +116,6 @@ int broadcast_execute(void *data, poll_manager_t *pm, server_t *serv,
         client_send(pm, client, BROADCAST_ID, bc);
     }
     client_send(pm, cl->client, OK_ID, 0);
+    inform_gui(serv, pm, cl, data);
     return 1;
 }

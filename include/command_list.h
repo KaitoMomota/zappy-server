@@ -28,8 +28,9 @@
     #include "commands/plv.h"
     #include "commands/pin.h"
     #include "commands/pex.h"
+    #include "commands/pbc.h"
 
-    #define COMMAND_SIZE 27
+    #define COMMAND_SIZE 28
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -84,6 +85,7 @@ static const command_t commands[COMMAND_SIZE + 1] = {
     {PIN_NAME, &pin_serialise, &pin_unserialise, &pin_execute,
         ADMIN_COMMAND, PIN_ID, 0},
     {PEX_NAME, &pex_serialise, 0, 0, ADMIN_COMMAND, PEX_ID, 0},
+    {PBC_NAME, &pbc_serialise, 0, 0, ADMIN_COMMAND, PBC_ID, 0},
     {0}
 };
 
