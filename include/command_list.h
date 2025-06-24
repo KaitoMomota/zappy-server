@@ -26,8 +26,9 @@
     #include "commands/pnw.h"
     #include "commands/ppo.h"
     #include "commands/plv.h"
+    #include "commands/pin.h"
 
-    #define COMMAND_SIZE 25
+    #define COMMAND_SIZE 26
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -79,6 +80,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         ADMIN_COMMAND, PPO_ID, 0},
     {PLV_NAME, &plv_serialise, &plv_unserialise, &plv_execute,
         ADMIN_COMMAND, PLV_ID, 0},
+    {PIN_NAME, &pin_serialise, &pin_unserialise, &pin_execute,
+        ADMIN_COMMAND, PIN_ID, 0},
     {0}
 };
 
