@@ -49,7 +49,10 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
             target->client->team = *teams;
             (*teams)->remainingConnections--;
             loginInfo->clientNum = (*teams)->remainingConnections;
+            target->client->id = server->totalConnections;
+            server->totalConnections++;
             client_send(pollManager, target->client, LOGIN_ID, loginInfo);
+            gui_send(pollManager, server, PNW_ID, target->client);
             return 1;
         }
     }

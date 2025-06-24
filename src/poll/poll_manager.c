@@ -28,8 +28,9 @@ static void execute_poll_server(poll_manager_t *pollManager, server_t *server,
 {
     client_t *client = poll_server(pollManager, server, clients);
 
-    if (client)
+    if (client) {
         client->eventQueue = create_event_queue(queueManager, ONE_BY_ONE);
+    }
 }
 
 static int execute_poll(poll_manager_t *pollManager, server_t *server,

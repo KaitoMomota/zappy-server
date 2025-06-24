@@ -1,5 +1,12 @@
 #include "poll_manager.h"
 
+int gui_send(poll_manager_t *pm, server_t *server, int packetId, void *data)
+{
+    if (!server->gui)
+        return 0;
+    return client_send(pm, server->gui, packetId, data);
+}
+
 // IT DOES NOT FREE U IDIOT :)
 int client_send(poll_manager_t *pollManager, client_t *client, int packetId,
     void *data)

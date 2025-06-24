@@ -29,6 +29,7 @@
     #define BCT_ID 19
     #define MCT_ID 20
     #define TNA_ID 21
+    #define PNW_ID 22
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

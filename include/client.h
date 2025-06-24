@@ -24,6 +24,7 @@ struct client_s {
     command_queue_t *commandQueue;
     int inventory[ITEM_COUNT];
     int level;
+    int id;
     team_t *team;
     event_queue_t *eventQueue;
     egg_t *egg;

@@ -18,6 +18,7 @@ struct server_s {
     int port;
     int frequence;
     int isOpen;
+    int totalConnections;
     map_t map;
     team_t **teams;
     event_queue_manager_t *eventManager;

@@ -12,6 +12,7 @@ void init_server(server_t *server)
     server->isOpen = 0;
     server->teams = 0;
     server->gui = 0;
+    server->totalConnections = 0;
     init_map(&server->map);
     server->eventManager = 0;
     server->serverEvents =

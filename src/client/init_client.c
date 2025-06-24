@@ -15,6 +15,7 @@ void init_client(client_t *client, int socketId)
     client->team = 0;
     client->eventQueue = 0;
     client->level = 1;
+    client->id = -1;
     memset(client->inventory, 0, sizeof(int) * ITEM_COUNT);
     client->inventory[FOOD] = 10;
 }

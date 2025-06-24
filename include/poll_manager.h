@@ -56,6 +56,7 @@ int server_remove_client(server_t *server, poll_manager_t *poll,
     client_t **clients, int socketId);
 int client_send(poll_manager_t *pollManager, client_t *client, int packetId,
     void *data);
+int gui_send(poll_manager_t *pm, server_t *server, int packetId, void *data);
 
 
 #endif /* !POLL_H_ */
