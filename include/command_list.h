@@ -24,8 +24,9 @@
     #include "commands/mct.h"
     #include "commands/tna.h"
     #include "commands/pnw.h"
+    #include "commands/ppo.h"
 
-    #define COMMAND_SIZE 23
+    #define COMMAND_SIZE 24
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -73,6 +74,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
     {TNA_NAME, &tna_serialise, &tna_unserialise, &tna_execute,
         ADMIN_COMMAND, TNA_ID, 0},
     {PNW_NAME, &pnw_serialise, 0, 0, ADMIN_COMMAND, PNW_ID, 0},
+    {PPO_NAME, &ppo_serialise, &ppo_unserialise, &ppo_execute,
+        ADMIN_COMMAND, PPO_ID, 0},
     {0}
 };
 

@@ -30,6 +30,7 @@
     #define MCT_ID 20
     #define TNA_ID 21
     #define PNW_ID 22
+    #define PPO_ID 23
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

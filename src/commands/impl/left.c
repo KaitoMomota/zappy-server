@@ -25,5 +25,6 @@ int left_execute(void *, poll_manager_t *pm, server_t *server,
         cl->client->egg->yPosition);
     printf("New Client Direction: (%d)\n", cl->client->egg->direction);
     client_send(pm, client, OK_ID, 0);
+    gui_send(pm, server, PPO_ID, client);
     return 1;
 }
