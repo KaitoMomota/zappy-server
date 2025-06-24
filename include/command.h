@@ -33,6 +33,7 @@
     #define PPO_ID 23
     #define PLV_ID 24
     #define PIN_ID 25
+    #define PEX_ID 26
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

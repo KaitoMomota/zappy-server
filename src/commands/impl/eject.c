@@ -40,6 +40,7 @@ static void push(client_t *pusher, client_t *victim, poll_manager_t *pm,
         victim->egg->xPosition = victim->egg->xPosition == 0 ?
             server->map.width - 1 : victim->egg->xPosition - 1;
     client_send(pm, victim, PUSH_ID, pushEvent);
+    gui_send(pm, server, PPO_ID, victim);
 }
 
 int eject_execute(void *, poll_manager_t *pm, server_t *server,
@@ -60,5 +61,6 @@ int eject_execute(void *, poll_manager_t *pm, server_t *server,
             cl->client->egg->xPosition, cl->client->egg->yPosition);
     }
     client_send(pm, cl->client, OK_ID, 0);
+    gui_send(pm, server, PEX_ID, cl->client);
     return 1;
 }
