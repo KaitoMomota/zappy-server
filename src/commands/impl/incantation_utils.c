@@ -20,7 +20,8 @@ client_t *get_anyone_still_alive(incantation_command_t *command,
     return 0;
 }
 
-static void remove_incantation_items(map_t *map, incantation_command_t *command)
+static void remove_incantation_items(map_t *map,
+    incantation_command_t *command)
 {
     for (int i = 0; i < ITEM_COUNT - 1; i++) {
         remove_item_at_tile(map, get_tile_at(map,
@@ -43,7 +44,10 @@ void make_incantation(poll_manager_t *pm, server_t *server,
                 client_send(pm, concernedClient, INCANTATION_ID,
                     concernedClient);
                 concernedClient->level++;
-            } else if (concernedClient && concernedClient->egg)
+            }
+            if (concernedClient && concernedClient->egg &&
+                ((concernedClient->egg->yPosition != command->yLocation) ||
+                (concernedClient->egg->xPosition != command->xLocation)))
                 client_send(pm, concernedClient, KO_ID, 0);
             if (concernedClient)
                 unlock_event_queue(concernedClient->eventQueue);

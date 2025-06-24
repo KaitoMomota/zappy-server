@@ -14,9 +14,10 @@ int unserialise_command(char **commandLine, void *data, server_t *server,
         return 0;
     for (int i = 0; i < COMMAND_SIZE; i++) {
         if (!strcmp(commandLine[0], commands[i].commandName) &&
-            commands[i].unserialise && ((commands[i].commandType == PLAYER_COMMAND &&
-                client != server->gui) || (commands[i].commandType == ADMIN_COMMAND &&
-                client == server->gui)))
+            commands[i].unserialise && ((commands[i].commandType ==
+            PLAYER_COMMAND && client != server->gui) ||
+            (commands[i].commandType == ADMIN_COMMAND && client ==
+            server->gui)))
             return commands[i].unserialise(commandLine, data);
     }
     return 0;

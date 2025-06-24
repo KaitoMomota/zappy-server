@@ -1,7 +1,6 @@
 #ifndef INCANTATION_H_
     #define INCANTATION_H_
 
-
     #include "command.h"
 
     #define INCANTATION_NAME "Incantation"

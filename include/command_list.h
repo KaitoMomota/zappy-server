@@ -20,8 +20,9 @@
     #include "commands/broadcast.h"
     #include "commands/incantation.h"
     #include "commands/msz.h"
+    #include "commands/bct.h"
 
-    #define COMMAND_SIZE 19
+    #define COMMAND_SIZE 20
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -62,6 +63,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         PLAYER_COMMAND, ELEVATION_UNDER_WAY_ID, 0},
     {MSZ_NAME, &msz_serialise, &msz_unserialise, &msz_execute,
         ADMIN_COMMAND, MSZ_ID, 0},
+    {BCT_NAME, &bct_serialise, &bct_unserialise, &bct_execute,
+        ADMIN_COMMAND, BCT_ID, 0},
     {0}
 };
 
