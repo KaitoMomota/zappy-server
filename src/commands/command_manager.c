@@ -7,14 +7,28 @@
 #include "command_list.h"
 #include "command.h"
 
-int unserialise_command(char **commandLine, void *data)
+int unserialise_command(char **commandLine, void *data, server_t *server,
+    client_t *client)
 {
     if (!commandLine || !commandLine[0])
         return 0;
     for (int i = 0; i < COMMAND_SIZE; i++) {
         if (!strcmp(commandLine[0], commands[i].commandName) &&
-            commands[i].unserialise)
+            commands[i].unserialise && ((commands[i].commandType == PLAYER_COMMAND &&
+                client != server->gui) || (commands[i].commandType == ADMIN_COMMAND &&
+                client == server->gui)))
             return commands[i].unserialise(commandLine, data);
+    }
+    return 0;
+}
+
+static int try_execute_gui(poll_manager_t *pollManager, server_t *server,
+    client_target_t *target, char *command)
+{
+    if (!strcmp(command, GUI_NAME) && !server->gui) {
+        server->gui = target->client;
+        printf("%s\n", "[*] Could authentify as GUI !");
+        return 1;
     }
     return 0;
 }
@@ -38,7 +52,7 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
             return 1;
         }
     }
-    return 0;
+    return try_execute_gui(pollManager, server, target, command);
 }
 
 int create_execute_command_event(server_poll_manager_t *serverPollManager,
@@ -74,10 +88,10 @@ int execute_command(poll_manager_t *pm, server_t *server,
 
     target->client->buffer = 0;
     commandLine = str_split(executeCommand, " \t");
-    if (!target->client->egg)
+    if (!target->client->egg && target->client != server->gui)
         return execute_team(pm, server, target, command);
     printf("[!] Executing command: %s\n", executeCommand);
-    if (!unserialise_command(commandLine, &data)) {
+    if (!unserialise_command(commandLine, &data, server, target->client)) {
         printf("[!] Could not unserialise %s :/\n", executeCommand);
         return 0;
     }

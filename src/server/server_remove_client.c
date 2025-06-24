@@ -18,6 +18,8 @@ int server_remove_client(server_t *server, poll_manager_t *poll,
         toRemove->egg->yPosition = rand() % server->map.height;
         toRemove->egg->direction = rand() % DIRECTION_COUNT;
     }
+    if (toRemove == server->gui)
+        server->gui = 0;
     clear_client_events(toRemove);
     free(toRemove);
     return 1;

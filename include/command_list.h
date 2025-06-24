@@ -19,8 +19,9 @@
     #include "commands/look.h"
     #include "commands/broadcast.h"
     #include "commands/incantation.h"
+    #include "commands/msz.h"
 
-    #define COMMAND_SIZE 18
+    #define COMMAND_SIZE 19
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -59,6 +60,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         INCANTATION_TIME},
     {ELEVATION_UNDER_WAY, &elevation_under_way_serialise, 0, 0,
         PLAYER_COMMAND, ELEVATION_UNDER_WAY_ID, 0},
+    {MSZ_NAME, &msz_serialise, &msz_unserialise, &msz_execute,
+        ADMIN_COMMAND, MSZ_ID, 0},
     {0}
 };
 

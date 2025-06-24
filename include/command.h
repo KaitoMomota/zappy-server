@@ -25,6 +25,7 @@
     #define BROADCAST_ID 15
     #define INCANTATION_ID 16
     #define ELEVATION_UNDER_WAY_ID 17
+    #define MSZ_ID 18
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
@@ -50,7 +51,8 @@ typedef struct client_command_s client_command_t;
 
 int execute_command(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command);
-int unserialise_command(char **commandLine, void *data);
+int unserialise_command(char **commandLine, void *data, server_t *server,
+    client_t *client);
 int get_command_index_by_id(int id);
 int write_commands(poll_manager_t *pollManager, server_t *server,
     client_target_t *target);

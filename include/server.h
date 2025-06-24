@@ -11,6 +11,7 @@
 
 typedef struct event_queue_s event_queue_t;
 typedef struct event_queue_manager_s event_queue_manager_t;
+typedef client_t gui_t;
 
 struct server_s {
     int socketId;
@@ -20,6 +21,7 @@ struct server_s {
     map_t map;
     team_t **teams;
     event_queue_manager_t *eventManager;
+    gui_t *gui;
     event_queue_t *serverEvents;
 };
 typedef struct server_s server_t;
