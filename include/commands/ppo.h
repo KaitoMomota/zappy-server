@@ -6,7 +6,7 @@
     #define PPO_NAME "ppo"
 
 struct ppo_target_s {
-    int ppoId;
+    int id;
 };
 typedef struct ppo_target_s ppo_target_t;
 

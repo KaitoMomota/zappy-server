@@ -21,6 +21,5 @@ int server_remove_client(server_t *server, poll_manager_t *poll,
     if (toRemove == server->gui)
         server->gui = 0;
     clear_client_events(toRemove);
-    free(toRemove);
     return 1;
 }

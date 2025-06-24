@@ -31,6 +31,7 @@
     #define TNA_ID 21
     #define PNW_ID 22
     #define PPO_ID 23
+    #define PLV_ID 24
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

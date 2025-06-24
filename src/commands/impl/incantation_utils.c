@@ -33,24 +33,23 @@ static void remove_incantation_items(map_t *map,
 void make_incantation(poll_manager_t *pm, server_t *server,
     client_t **clients, incantation_command_t *command)
 {
-    client_t *concernedClient = 0;
+    client_t *cl = 0;
 
     for (incantation_players_t *player = command->players; player;
         player = player->next) {
-            concernedClient = get_client_by_fd(*clients, player->socketId);
-            if (concernedClient && concernedClient->egg &&
-                concernedClient->egg->xPosition == command->xLocation &&
-                    concernedClient->egg->yPosition == command->yLocation) {
-                client_send(pm, concernedClient, INCANTATION_ID,
-                    concernedClient);
-                concernedClient->level++;
+            cl = get_client_by_fd(*clients, player->socketId);
+            if (cl && cl->egg && cl->egg->xPosition == command->xLocation &&
+                    cl->egg->yPosition == command->yLocation) {
+                client_send(pm, cl, INCANTATION_ID,
+                    cl);
+                gui_send(pm, server, PLV_ID, cl);
+                cl->level++;
             }
-            if (concernedClient && concernedClient->egg &&
-                ((concernedClient->egg->yPosition != command->yLocation) ||
-                (concernedClient->egg->xPosition != command->xLocation)))
-                client_send(pm, concernedClient, KO_ID, 0);
-            if (concernedClient)
-                unlock_event_queue(concernedClient->eventQueue);
+            if (cl && cl->egg && ((cl->egg->yPosition != command->yLocation) ||
+                (cl->egg->xPosition != command->xLocation)))
+                client_send(pm, cl, KO_ID, 0);
+            if (cl)
+                unlock_event_queue(cl->eventQueue);
     }
     remove_incantation_items(&server->map, command);
 }
