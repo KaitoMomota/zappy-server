@@ -27,6 +27,7 @@
     #define ELEVATION_UNDER_WAY_ID 17
     #define MSZ_ID 18
     #define BCT_ID 19
+    #define MCT_ID 20
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

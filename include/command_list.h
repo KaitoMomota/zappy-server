@@ -21,8 +21,9 @@
     #include "commands/incantation.h"
     #include "commands/msz.h"
     #include "commands/bct.h"
+    #include "commands/mct.h"
 
-    #define COMMAND_SIZE 20
+    #define COMMAND_SIZE 21
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -65,6 +66,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         ADMIN_COMMAND, MSZ_ID, 0},
     {BCT_NAME, &bct_serialise, &bct_unserialise, &bct_execute,
         ADMIN_COMMAND, BCT_ID, 0},
+    {MCT_NAME, &mct_serialise, &mct_unserialise, &mct_execute,
+        ADMIN_COMMAND, MCT_ID, 0},
     {0}
 };
 
