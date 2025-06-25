@@ -31,8 +31,9 @@
     #include "commands/pbc.h"
     #include "commands/pic.h"
     #include "commands/pie.h"
+    #include "commands/pfk.h"
 
-    #define COMMAND_SIZE 30
+    #define COMMAND_SIZE 31
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -90,6 +91,7 @@ static const command_t commands[COMMAND_SIZE + 1] = {
     {PBC_NAME, &pbc_serialise, 0, 0, ADMIN_COMMAND, PBC_ID, 0},
     {PIC_NAME, &pic_serialise, 0, 0, ADMIN_COMMAND, PIC_ID, 0},
     {PIE_NAME, &pie_serialise, 0, 0, ADMIN_COMMAND, PIE_ID, 0},
+    {PFK_NAME, &pfk_serialise, 0, 0, ADMIN_COMMAND, PFK_ID, 0},
     {0}
 };
 

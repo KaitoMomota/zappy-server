@@ -59,6 +59,12 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
     return try_execute_gui(pollManager, server, target, command);
 }
 
+static void inform_fork_gui(server_t *server, poll_manager_t *pm,
+    client_target_t *target)
+{
+    gui_send(pm, server, PFK_ID, target->client);
+}
+
 int create_execute_command_event(server_poll_manager_t *serverPollManager,
     client_target_t *target, void *data, int commandIndex)
 {
@@ -78,6 +84,8 @@ int create_execute_command_event(server_poll_manager_t *serverPollManager,
         .eventType = ONE_TIME_THING};
     add_event_to_queue(target->client->eventQueue, datas,
         &execute_command_handler, &eventData);
+    if (commands[commandIndex].packetId == FORK_ID)
+        inform_fork_gui(server, pm, target);
     return 1;
 }
 

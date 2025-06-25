@@ -37,6 +37,7 @@
     #define PBC_ID 27
     #define PIC_ID 28
     #define PIE_ID 29
+    #define PFK_ID 30
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
