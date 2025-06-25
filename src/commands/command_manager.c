@@ -46,8 +46,7 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
 {
     login_info_t *loginInfo = create_login_info(server);
 
-    printf("[*] Tried to authenticate with %s..\n",
-        command);
+    printf("[*] Tried to authenticate with %s..\n", command);
     for (team_t **teams = server->teams; *teams; teams++) {
         if (!strcmp((*teams)->teamName, command) &&
             (*teams)->remainingConnections > 0 &&
@@ -58,6 +57,7 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
             loginInfo->clientNum = (*teams)->remainingConnections;
             target->client->id = server->totalConnections;
             server->totalConnections++;
+            target->client->egg->socketId = target->client->id;
             client_send(pollManager, target->client, LOGIN_ID, loginInfo);
             inform_gui_connection(pollManager, server, target->client);
             return 1;

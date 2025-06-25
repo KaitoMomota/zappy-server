@@ -57,6 +57,8 @@ int server_remove_client(server_t *server, poll_manager_t *poll,
 int client_send(poll_manager_t *pollManager, client_t *client, int packetId,
     void *data);
 int gui_send(poll_manager_t *pm, server_t *server, int packetId, void *data);
+void delete_non_affiliated_eggs_at(server_t *server, team_t *team,
+    int positions[2], poll_manager_t *pm);
 
 
 #endif /* !POLL_H_ */

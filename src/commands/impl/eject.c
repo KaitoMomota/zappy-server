@@ -58,7 +58,8 @@ int eject_execute(void *, poll_manager_t *pm, server_t *server,
     }
     for (team_t **teams = server->teams; *teams; teams++) {
         delete_non_affiliated_eggs_at(server, *teams,
-            cl->client->egg->xPosition, cl->client->egg->yPosition);
+            (int[2]) {cl->client->egg->xPosition,
+                cl->client->egg->yPosition}, pm);
     }
     client_send(pm, cl->client, OK_ID, 0);
     gui_send(pm, server, PEX_ID, cl->client);

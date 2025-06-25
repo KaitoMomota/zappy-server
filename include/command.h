@@ -43,6 +43,7 @@
     #define PDI_ID 33
     #define ENW_ID 34
     #define EBO_ID 35
+    #define EDI_ID 36
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

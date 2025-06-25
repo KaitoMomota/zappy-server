@@ -17,7 +17,7 @@ static int delete_egg_with_team(team_t *team, egg_t *egg)
 
 static int contains_egg(team_t *team, egg_t *egg)
 {
-    for (egg_t *newEgg = team->eggs; newEgg; newEgg = egg->next) {
+    for (egg_t *newEgg = team->eggs; newEgg; newEgg = newEgg->next) {
         if (egg == newEgg)
             return 1;
     }

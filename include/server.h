@@ -39,7 +39,5 @@ int delete_egg(server_t *server, egg_t *egg);
 int count_eggs(egg_t *egg);
 
 int has_non_affiliated_egg_at(team_t *team, int xPosition, int yPosition);
-void delete_non_affiliated_eggs_at(server_t *server, team_t *team,
-    int xPosition, int yPosition);
 
 #endif /* !SERVER_H_ */
