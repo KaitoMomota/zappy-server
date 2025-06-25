@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "commands/pfk.h"
 
 int pfk_serialise(void *data, int toWriteIn)
