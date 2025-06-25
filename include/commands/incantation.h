@@ -9,12 +9,9 @@
     #define INCANTATION_TIME 0
     #define INCANTATION_PROCESS_TIME 300
 
-struct incantation_result_s {
-    int test;
-};
-
 struct incantation_players_s {
     int socketId;
+    int id;
     struct incantation_players_s *next;
 };
 typedef struct incantation_players_s incantation_players_t;

@@ -66,7 +66,7 @@ static int has_enough_material(server_t *server, client_t **clients,
 }
 
 static void add_client_to_incantation(incantation_command_t *command,
-    int socketId)
+    int socketId, int id)
 {
     incantation_players_t *player = 0;
 
@@ -74,6 +74,7 @@ static void add_client_to_incantation(incantation_command_t *command,
         return;
     player = malloc(sizeof(incantation_players_t));
     player->socketId = socketId;
+    player->id = id;
     player->next = 0;
     if (!command->players) {
         command->players = player;
@@ -101,7 +102,7 @@ static incantation_command_t *create_incantation_data(server_t *server,
     for (client_t *client = *clients; client; client = client->next) {
         if (client->egg && client->egg->xPosition == xPosition &&
             client->egg->yPosition == yPosition && client->level == level) {
-            add_client_to_incantation(command, client->socketId);
+            add_client_to_incantation(command, client->socketId, client->id);
             client_send(pm, client, ELEVATION_UNDER_WAY_ID, 0);
         }
     }
@@ -166,6 +167,7 @@ int incantation_execute(void *, poll_manager_t *pm, server_t *server,
     command->yLocation = cl->client->egg->yPosition;
     data = (event_data_t) {.data = command,
         .eventType = ONE_TIME_THING};
+    gui_send(pm, server, PIC_ID, command);
     add_event_to_queue(server->serverEvents, (int[2]) {
         time_unit_to_ms(INCANTATION_PROCESS_TIME, server->frequence), 0},
         &perform_incantation, &data);

@@ -12,5 +12,6 @@ int str_has_character(char *str, char c);
 char *strjoin(char *dest, char *src);
 int is_last_char(char *str, char c);
 int get_argc(char **argv);
+int count_digits(int number);
 
 #endif /* !UTILITARY_H_ */
