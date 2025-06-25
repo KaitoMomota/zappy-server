@@ -38,8 +38,9 @@
     #include "commands/enw.h"
     #include "commands/ebo.h"
     #include "commands/edi.h"
+    #include "commands/sgt.h"
 
-    #define COMMAND_SIZE 37
+    #define COMMAND_SIZE 38
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -104,6 +105,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
     {ENW_NAME, &enw_serialise, 0, 0, ADMIN_COMMAND, ENW_ID, 0},
     {EBO_NAME, &ebo_serialise, 0, 0, ADMIN_COMMAND, EBO_ID, 0},
     {EDI_NAME, &edi_serialise, 0, 0, ADMIN_COMMAND, EDI_ID, 0},
+    {SGT_NAME, &sgt_serialise, &sgt_unserialise, &sgt_execute,
+        ADMIN_COMMAND, SGT_ID, 0},
     {0}
 };
 
