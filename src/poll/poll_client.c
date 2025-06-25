@@ -2,6 +2,7 @@
 #include "command.h"
 #include "event_queue.h"
 #include "poll_manager.h"
+#include "commands/login_details.h"
 #include <stdio.h>
 #include <string.h>
 #include <stddef.h>
@@ -23,7 +24,7 @@ static int poll_execute_client_commands(poll_manager_t *pollManager,
     server_t *server, client_target_t *clientTarget,
     char readBuffer[BUFFER_SIZE])
 {
-    int rsp = 0;
+    int rsp = 1;
     char **commands = str_split(readBuffer, TERMINATOR_STR);
 
     if (clientTarget->client->eventQueue->isBlocked)
@@ -35,10 +36,9 @@ static int poll_execute_client_commands(poll_manager_t *pollManager,
             add_buffer(clientTarget->client, commands[i]);
             continue;
         }
-        if (!execute_command(pollManager, server, clientTarget, commands[i]))
-            return 0;
+        rsp = execute_command(pollManager, server, clientTarget, commands[i]);
     }
-    return 1;
+    return rsp;
 }
 
 static int poll_send_client_commands(poll_manager_t *pollManager,
@@ -49,6 +49,19 @@ static int poll_send_client_commands(poll_manager_t *pollManager,
     write_commands(pollManager, server, clientTarget);
     if (!clientTarget->client->commandQueue)
         poll_edit_client_flags(pollManager, client, POLLIN);
+}
+
+static void send_appropriate_response(server_t *server, client_t *client,
+    poll_manager_t *pm, int response)
+{
+    if (server->gui != client && response != EXECUTED) {
+        client_send(pm, client, KO_ID, 0);
+        return;
+    }
+    if (response == BAD_PARAMETERS)
+        client_send(pm, client, SBP_ID, 0);
+    if (response == COULD_NOT_FIND_COMMAND)
+        client_send(pm, client, SUC_ID, 0);
 }
 
 int poll_client(poll_manager_t *pollManager, server_t *server,
@@ -64,9 +77,9 @@ int poll_client(poll_manager_t *pollManager, server_t *server,
             BUFFER_SIZE);
         if (readedChars == 0 || readedChars == -1)
             return 0;
-        if (!poll_execute_client_commands(pollManager,
-            server, &trgt, readBuffer))
-                rsp = client_send(pollManager, trgt.client, KO_ID, 0);
+        send_appropriate_response(server, clientEvent->client,
+            pollManager, poll_execute_client_commands(pollManager,
+            server, &trgt, readBuffer));
     }
     if (clientEvent->event & POLLOUT)
         poll_send_client_commands(pollManager, server, &trgt);

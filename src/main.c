@@ -29,8 +29,8 @@ static void add_server_events(server_t *server)
     &spawn_items, &data);
 }
 
-static int destroy_server(server_t *server, poll_manager_t *pm, client_t **clients,
-    event_queue_manager_t **queueManager)
+static int destroy_server(server_t *server, poll_manager_t *pm,
+    client_t **clients, event_queue_manager_t **queueManager)
 {
     if (server->winningTeam)
         gui_send(pm, server, SEG_ID, server->winningTeam);

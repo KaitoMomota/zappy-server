@@ -48,6 +48,8 @@
     #define SST_ID 38
     #define SEG_ID 39
     #define SMG_ID 40
+    #define SUC_ID 41
+    #define SBP_ID 42
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

@@ -20,7 +20,7 @@ int unserialise_command(char **commandLine, void *data, server_t *server,
             server->gui)))
             return commands[i].unserialise(commandLine, data);
     }
-    return 0;
+    return COULD_NOT_FIND_COMMAND;
 }
 
 static int try_execute_gui(poll_manager_t *pollManager, server_t *server,
@@ -29,9 +29,9 @@ static int try_execute_gui(poll_manager_t *pollManager, server_t *server,
     if (!strcmp(command, GUI_NAME) && !server->gui) {
         server->gui = target->client;
         printf("%s\n", "[*] Could authentify as GUI !");
-        return 1;
+        return EXECUTED;
     }
-    return 0;
+    return BAD_PARAMETERS;
 }
 
 static void inform_gui_connection(poll_manager_t *pm, server_t *server,
@@ -60,7 +60,7 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
             target->client->egg->socketId = target->client->id;
             client_send(pollManager, target->client, LOGIN_ID, loginInfo);
             inform_gui_connection(pollManager, server, target->client);
-            return 1;
+            return EXECUTED;
         }
     }
     return try_execute_gui(pollManager, server, target, command);
@@ -103,6 +103,7 @@ int execute_command(poll_manager_t *pm, server_t *server,
         strjoin(target->client->buffer, command) : command;
     char **commandLine = 0;
     void *data = 0;
+    int result = 0;
     server_poll_manager_t serverPm = {.pm = pm, .server = server};
 
     target->client->buffer = 0;
@@ -110,10 +111,9 @@ int execute_command(poll_manager_t *pm, server_t *server,
     if (!target->client->egg && target->client != server->gui)
         return execute_team(pm, server, target, command);
     printf("[!] Executing command: %s\n", executeCommand);
-    if (!unserialise_command(commandLine, &data, server, target->client)) {
-        printf("[!] Could not unserialise %s :/\n", executeCommand);
-        return 0;
-    }
+    result = unserialise_command(commandLine, &data, server, target->client);
+    if (result != EXECUTED)
+        return result;
     for (int i = 0; i < COMMAND_SIZE; i++)
         if (!strcmp(commandLine[0], commands[i].commandName))
             return create_execute_command_event(&serverPm, target, data, i);
