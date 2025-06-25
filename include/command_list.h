@@ -40,8 +40,10 @@
     #include "commands/edi.h"
     #include "commands/sgt.h"
     #include "commands/sst.h"
+    #include "commands/seg.h"
+    #include "commands/smg.h"
 
-    #define COMMAND_SIZE 39
+    #define COMMAND_SIZE 41
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -110,6 +112,8 @@ static const command_t commands[COMMAND_SIZE + 1] = {
         ADMIN_COMMAND, SGT_ID, 0},
     {SST_NAME, &sst_serialise, &sst_unserialise, &sst_execute,
         ADMIN_COMMAND, SST_ID, 0},
+    {SEG_NAME, &seg_serialise, 0, 0, ADMIN_COMMAND, SEG_ID, 0},
+    {SMG_NAME, &smg_serialise, 0, 0, ADMIN_COMMAND, SMG_ID, 0},
     {0}
 };
 

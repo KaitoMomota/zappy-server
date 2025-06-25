@@ -1,6 +1,7 @@
 #include "event_queue.h"
 #include "utilitary.h"
 #include "zappy_arguments.h"
+#include "command.h"
 #include "server.h"
 #include "poll_manager.h"
 #include "client.h"
@@ -28,6 +29,14 @@ static void add_server_events(server_t *server)
     &spawn_items, &data);
 }
 
+static int destroy_server(server_t *server, poll_manager_t *pm, client_t **clients,
+    event_queue_manager_t **queueManager)
+{
+    if (server->winningTeam)
+        gui_send(pm, server, SEG_ID, server->winningTeam);
+    return 0;
+}
+
 static int run_server(zappy_args_t *parser)
 {
     server_t server;
@@ -49,7 +58,7 @@ static int run_server(zappy_args_t *parser)
     add_server_events(&server);
     while (1)
         poll_loop(&pollManager, &server, &clients, &queueManager);
-    return 0;
+    return destroy_server(&server, &pollManager, &clients, &queueManager);
 }
 
 int main(int argc, char **argv)

@@ -21,6 +21,7 @@ struct server_s {
     int totalConnections;
     map_t map;
     team_t **teams;
+    team_t *winningTeam;
     event_queue_manager_t *eventManager;
     gui_t *gui;
     event_queue_t *serverEvents;

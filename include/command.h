@@ -46,6 +46,8 @@
     #define EDI_ID 36
     #define SGT_ID 37
     #define SST_ID 38
+    #define SEG_ID 39
+    #define SMG_ID 40
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
