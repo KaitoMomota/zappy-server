@@ -34,6 +34,13 @@ static int try_execute_gui(poll_manager_t *pollManager, server_t *server,
     return 0;
 }
 
+static void inform_gui_connection(poll_manager_t *pm, server_t *server,
+    client_t *client)
+{
+    gui_send(pm, server, PNW_ID, client);
+    gui_send(pm, server, EBO_ID, client->egg);
+}
+
 static int execute_team(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command)
 {
@@ -52,7 +59,7 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
             target->client->id = server->totalConnections;
             server->totalConnections++;
             client_send(pollManager, target->client, LOGIN_ID, loginInfo);
-            gui_send(pollManager, server, PNW_ID, target->client);
+            inform_gui_connection(pollManager, server, target->client);
             return 1;
         }
     }

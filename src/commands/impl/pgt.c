@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "commands/pgt.h"
 
 int pgt_serialise(void *data, int toWriteIn)
