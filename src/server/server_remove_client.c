@@ -1,5 +1,15 @@
+#include "commands/pdi.h"
 #include "poll_manager.h"
 #include <stdlib.h>
+
+static void inform_gui(server_t *server, poll_manager_t *poll,
+    client_t *toRemove)
+{
+    pdi_t *pdi = malloc(sizeof(pdi_t));
+
+    pdi->playerId = toRemove->id;
+    gui_send(poll, server, PDI_ID, pdi);
+}
 
 int server_remove_client(server_t *server, poll_manager_t *poll,
     client_t **clients, int socketId)
@@ -21,5 +31,6 @@ int server_remove_client(server_t *server, poll_manager_t *poll,
     if (toRemove == server->gui)
         server->gui = 0;
     clear_client_events(toRemove);
+    inform_gui(server, poll, toRemove);
     return 1;
 }

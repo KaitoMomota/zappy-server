@@ -40,6 +40,7 @@
     #define PFK_ID 30
     #define PDR_ID 31
     #define PGT_ID 32
+    #define PDI_ID 33
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
