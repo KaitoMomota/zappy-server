@@ -9,6 +9,8 @@ void init_egg(egg_t *egg, map_t *map)
     egg->xPosition = rand() % map->width;
     egg->yPosition = rand() % map->height;
     egg->direction = rand() % DIRECTION_COUNT;
+    egg->eggId = map->totalCreatedEggs;
     egg->next = 0;
     egg->prev = 0;
+    map->totalCreatedEggs++;
 }

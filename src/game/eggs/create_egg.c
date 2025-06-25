@@ -1,7 +1,7 @@
 #include "server.h"
 #include <stdlib.h>
 
-void create_egg(team_t *team, map_t *map)
+egg_t *create_egg(team_t *team, map_t *map)
 {
     egg_t *egg = 0;
 
@@ -16,4 +16,5 @@ void create_egg(team_t *team, map_t *map)
     egg->next = team->eggs;
     team->eggs->prev = egg;
     team->eggs = egg;
+    return egg;
 }

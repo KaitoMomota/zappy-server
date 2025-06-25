@@ -41,6 +41,7 @@
     #define PDR_ID 31
     #define PGT_ID 32
     #define PDI_ID 33
+    #define ENW_ID 34
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND

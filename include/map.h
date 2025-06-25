@@ -14,6 +14,7 @@ typedef struct tile_s tile_t;
 struct map_s {
     int width;
     int height;
+    int totalCreatedEggs;
     tile_t *tiles;
     int totalItems[ITEM_COUNT];
 };

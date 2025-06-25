@@ -32,7 +32,7 @@ int open_server(server_t *server);
 
 void init_teams(server_t *teams, char **teamsName, int connectionNumber);
 void create_eggs(team_t *team, map_t *map, int howMuch);
-void create_egg(team_t *team, map_t *map);
+egg_t *create_egg(team_t *team, map_t *map);
 void init_egg(egg_t *egg, map_t *map);
 int delete_egg(server_t *server, egg_t *egg);
 

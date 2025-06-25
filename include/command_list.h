@@ -35,8 +35,9 @@
     #include "commands/pdr.h"
     #include "commands/pgt.h"
     #include "commands/pdi.h"
+    #include "commands/enw.h"
 
-    #define COMMAND_SIZE 34
+    #define COMMAND_SIZE 35
 
 static const command_t commands[COMMAND_SIZE + 1] = {
     {FORWARD_NAME, &forward_serialise, &forward_unserialise, &forward_execute,
@@ -98,6 +99,7 @@ static const command_t commands[COMMAND_SIZE + 1] = {
     {PDR_NAME, &pdr_serialise, 0, 0, ADMIN_COMMAND, PDR_ID, 0},
     {PGT_NAME, &pgt_serialise, 0, 0, ADMIN_COMMAND, PGT_ID, 0},
     {PDI_NAME, &pdi_serialise, 0, 0, ADMIN_COMMAND, PDI_ID, 0},
+    {ENW_NAME, &enw_serialise, 0, 0, ADMIN_COMMAND, ENW_ID, 0},
     {0}
 };
 

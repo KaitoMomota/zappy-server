@@ -9,6 +9,7 @@ struct egg_s {
     int socketId;
     int xPosition;
     int yPosition;
+    int eggId;
     enum Direction direction;
     struct egg_s *next;
     struct egg_s *prev;
