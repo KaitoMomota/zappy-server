@@ -34,6 +34,7 @@ void make_incantation(poll_manager_t *pm, server_t *server,
     client_t **clients, incantation_command_t *command);
 client_t *get_anyone_still_alive(incantation_command_t *command,
     client_t **clients);
-
+void cancel_incantation(incantation_command_t *command, client_t **clients,
+    poll_manager_t *pm);
 
 #endif /* !INCANTATION_H_ */

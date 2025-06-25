@@ -4,6 +4,7 @@
 #include "event_queue.h"
 #include "utilitary.h"
 #include "commands/incantation.h"
+#include "commands/pie.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -136,20 +137,19 @@ void perform_incantation(event_data_t *data, poll_manager_t *pm,
     int evolutionLevel = command->evolutionIndex;
     client_t *client = get_anyone_still_alive(command, clients);
     client_t *unlock = 0;
+    pie_t *pie = malloc(sizeof(pie_t));
 
+    pie->xPosition = command->xLocation;
+    pie->yPosition = command->yLocation;
+    pie->result = 1;
     if (client && alivePlayers >= incantations[evolutionLevel].nbPlayers &&
         has_enough_material(server, clients, client)) {
         make_incantation(pm, server, clients, command);
-        return;
+    } else {
+        pie->result = 0;
+        cancel_incantation(command, clients, pm);
     }
-    for (incantation_players_t *player = command->players; player;
-        player = player->next) {
-            unlock = get_client_by_fd(*clients, player->socketId);
-            if (unlock) {
-                unlock_event_queue(unlock->eventQueue);
-                client_send(pm, unlock, KO_ID, 0);
-            }
-    }
+    gui_send(pm, server, PIE_ID, pie);
 }
 
 int incantation_execute(void *, poll_manager_t *pm, server_t *server,

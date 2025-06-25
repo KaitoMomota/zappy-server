@@ -42,6 +42,6 @@ int pic_serialise(void *data, int toWriteIn)
     incantation_command_t *command = (incantation_command_t *) data;
     char *createList = create_client_list(command);
 
-    dprintf(toWriteIn, "%s %d %d %d %s\n", PIC_NAME, command->xLocation,
+    return dprintf(toWriteIn, "%s %d %d %d %s\n", PIC_NAME, command->xLocation,
         command->yLocation, command->evolutionIndex + 2, createList);
 }

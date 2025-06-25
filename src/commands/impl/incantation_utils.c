@@ -1,5 +1,6 @@
 #include "event_queue.h"
 #include "incantation_list.h"
+#include "commands/pie.h"
 #include "commands/incantation.h"
 
 client_t *get_anyone_still_alive(incantation_command_t *command,
@@ -27,6 +28,21 @@ static void remove_incantation_items(map_t *map,
         remove_item_at_tile(map, get_tile_at(map,
             command->xLocation, command->yLocation), i,
             incantations[i].items[i]);
+    }
+}
+
+void cancel_incantation(incantation_command_t *command, client_t **clients,
+    poll_manager_t *pm)
+{
+    client_t *unlock = 0;
+
+    for (incantation_players_t *player = command->players; player;
+    player = player->next) {
+        unlock = get_client_by_fd(*clients, player->socketId);
+        if (unlock) {
+            unlock_event_queue(unlock->eventQueue);
+            client_send(pm, unlock, KO_ID, 0);
+        }
     }
 }
 
