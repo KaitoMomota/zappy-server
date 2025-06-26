@@ -25,11 +25,11 @@ static void execute_queue(event_queue_t *eventQueue,
         return;
     }
     for (event_t *event = eventQueue->event; event; event = event->next) {
-        if (event->executeIn <= 100)
+        if (event->executeIn <= 0)
             event->eventMethod(&event->data, pm, server, clients);
-        if (event->executeIn <= 100 && event->data.eventType != ETERNAL)
+        if (event->executeIn <= 0 && event->data.eventType != ETERNAL)
             remove_event_from_queue(eventQueue, event);
-        if (event->executeIn <= 100 && event->data.eventType == ETERNAL)
+        if (event->executeIn <= 0 && event->data.eventType == ETERNAL)
             event->executeIn = event->executeInCpy;
     }
 }

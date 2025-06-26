@@ -56,6 +56,7 @@ static void inform_gui_connection(poll_manager_t *pm, server_t *server,
     client_t *client)
 {
     gui_send(pm, server, PNW_ID, client);
+    gui_send(pm, server, PIN_ID, client);
     gui_send(pm, server, EBO_ID, client->egg);
 }
 
