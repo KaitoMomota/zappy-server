@@ -11,6 +11,8 @@ static int delete_egg_with_team(team_t *team, egg_t *egg)
         egg->next->prev = egg->prev;
     egg->prev = 0;
     egg->next = 0;
+    if (egg->socketId == -1)
+        team->remainingConnections--;
     free(egg);
     return 1;
 }
@@ -29,7 +31,6 @@ int delete_egg(server_t *server, egg_t *egg)
     for (team_t **team = server->teams; *team; team++) {
         if (contains_egg(*team, egg)) {
             delete_egg_with_team(*team, egg);
-            (*team)->remainingConnections--;
             return 1;
         }
     }
