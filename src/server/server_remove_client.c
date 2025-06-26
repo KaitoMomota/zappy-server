@@ -26,6 +26,8 @@ int server_remove_client(server_t *server, poll_manager_t *poll,
         inform_gui(server, poll, toRemove);
     if (toRemove == server->gui)
         server->gui = 0;
+    if (toRemove->level == 8 && toRemove->team)
+        toRemove->team->levelMax--;
     clear_client_events(toRemove);
     return 1;
 }

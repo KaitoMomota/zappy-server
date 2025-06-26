@@ -20,6 +20,13 @@ static void add_buffer(client_t *client, char *str)
     printf("[*] Current buffer: %s\n", client->buffer);
 }
 
+static int try_execute_command(poll_manager_t *pm, server_t *server,
+    client_target_t *cl, char *command)
+{
+    return get_client_command_queue_size(cl->client) >= 10 ? 0 :
+        execute_command(pm, server, cl, command);
+}
+
 static int poll_execute_client_commands(poll_manager_t *pollManager,
     server_t *server, client_target_t *clientTarget,
     char readBuffer[BUFFER_SIZE])
@@ -31,12 +38,13 @@ static int poll_execute_client_commands(poll_manager_t *pollManager,
         return 1;
     if (!strcmp(readBuffer, "\n"))
         return execute_command(pollManager, server, clientTarget, "");
-    for (int i = 0; commands[i] && i < MAX_COMMAND; i++) {
+    for (int i = 0; commands[i]; i++) {
         if (!commands[i + 1] && !is_last_char(readBuffer, TERMINATOR_CHAR)) {
             add_buffer(clientTarget->client, commands[i]);
             continue;
         }
-        rsp = execute_command(pollManager, server, clientTarget, commands[i]);
+        rsp = try_execute_command(pollManager, server, clientTarget,
+            commands[i]);
     }
     return rsp;
 }

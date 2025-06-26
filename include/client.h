@@ -66,5 +66,6 @@ int has_in_inventory(client_t *client, item_type_t itemType,
     int howMuch);
 void remove_from_inventory(client_t *client, item_type_t itemType,
     int howMuch);
+int get_client_command_queue_size(client_t *client);
 
 #endif /* !CLIENT_H_ */

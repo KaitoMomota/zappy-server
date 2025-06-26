@@ -19,6 +19,7 @@ typedef struct egg_s egg_t;
 struct team_s {
     char *teamName;
     int remainingConnections;
+    int levelMax;
     egg_t *eggs;
 };
 typedef struct team_s team_t;

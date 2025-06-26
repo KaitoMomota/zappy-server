@@ -57,7 +57,7 @@ static int run_server(zappy_args_t *parser)
     poll_add_server(&pollManager, &server);
     queueManager = server.eventManager;
     add_server_events(&server);
-    while (1)
+    while (!server.winningTeam)
         poll_loop(&pollManager, &server, &clients, &queueManager);
     return destroy_server(&server, &pollManager, &clients, &queueManager);
 }

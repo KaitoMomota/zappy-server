@@ -159,7 +159,8 @@ int incantation_execute(void *, poll_manager_t *pm, server_t *server,
     event_data_t data;
 
     if (!has_enough_material(server, cl->clients, cl->client) ||
-        !has_enough_players(cl->client, cl->clients))
+            !has_enough_players(cl->client, cl->clients) ||
+            cl->client->level == 8)
         return 0;
     freeze_all_players_in_case(cl->client, cl->clients);
     command = create_incantation_data(server, cl->client, cl->clients, pm);

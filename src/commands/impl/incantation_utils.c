@@ -46,6 +46,25 @@ void cancel_incantation(incantation_command_t *command, client_t **clients,
     }
 }
 
+static void end_game_check(poll_manager_t *pm, server_t *server,
+    incantation_command_t *command, client_t **clients)
+{
+    client_t *cl = 0;
+
+    for (incantation_players_t *player = command->players; player;
+        player = player->next) {
+            cl = get_client_by_fd(*clients, player->socketId);
+            if (cl && cl->team && cl->level == 8)
+                cl->team->levelMax++;
+    }
+    for (team_t **teams = server->teams; *teams; teams++) {
+        if ((*teams)->levelMax == 6) {
+            server->winningTeam = *teams;
+            break;
+        }
+    }
+}
+
 void make_incantation(poll_manager_t *pm, server_t *server,
     client_t **clients, incantation_command_t *command)
 {
@@ -68,4 +87,5 @@ void make_incantation(poll_manager_t *pm, server_t *server,
                 unlock_event_queue(cl->eventQueue);
     }
     remove_incantation_items(&server->map, command);
+    end_game_check(pm, server, command, clients);
 }

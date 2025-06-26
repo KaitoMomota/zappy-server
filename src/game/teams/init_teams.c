@@ -12,6 +12,7 @@ void init_teams(server_t *server, char **teamsName, int connectionNumber)
         server->teams[i]->remainingConnections = connectionNumber;
         server->teams[i]->teamName = teamsName[i];
         server->teams[i]->eggs = 0;
+        server->teams[i]->levelMax = 0;
         create_eggs(server->teams[i], &server->map, connectionNumber);
     }
 }
