@@ -49,6 +49,8 @@ int add_event_to_queue(event_queue_t *queue, int data[2], void (*eventMethod)
     event_data_t *eventData);
 event_queue_t *create_event_queue(event_queue_manager_t **manager,
     enum EventQueueType type);
+event_queue_t *create_event_queue_with_server(server_t *server,
+    enum EventQueueType type);
 void remove_event_from_queue(event_queue_t *list, event_t *queue);
 event_t *get_closest_event(event_queue_manager_t *eventManager);
 void event_remove_time(event_queue_manager_t *eventManager, int time);
@@ -64,5 +66,7 @@ void spawn_items(event_data_t *data, poll_manager_t *pm, server_t *server,
 /* Client Events */
 void execute_command_handler(event_data_t *data, poll_manager_t *pm,
     server_t *server, client_t **clients);
+void loose_hp(event_data_t *data, poll_manager_t *pm, server_t *server,
+    client_t **clients);
 
 #endif /* !EVENT_H_ */

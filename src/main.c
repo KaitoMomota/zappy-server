@@ -26,7 +26,7 @@ static void add_server_events(server_t *server)
 
     printf("Spawn Event: %d\n", spawnEvent);
     add_event_to_queue(server->serverEvents, (int[2]) {spawnEvent, 0},
-    &spawn_items, &data);
+        &spawn_items, &data);
     spawn_items(0, 0, server, 0);
 }
 

@@ -9,22 +9,6 @@
 #include "server.h"
 #include "command.h"
 
-int unserialise_command(char **commandLine, void *data, server_t *server,
-    client_t *client)
-{
-    if (!commandLine || !commandLine[0])
-        return 0;
-    for (int i = 0; i < COMMAND_SIZE; i++) {
-        if (!strcmp(commandLine[0], commands[i].commandName) &&
-            commands[i].unserialise && ((commands[i].commandType ==
-            PLAYER_COMMAND && client != server->gui) ||
-            (commands[i].commandType == ADMIN_COMMAND && client ==
-            server->gui)))
-            return commands[i].unserialise(commandLine, data);
-    }
-    return COULD_NOT_FIND_COMMAND;
-}
-
 static void send_eggs(poll_manager_t *pm, server_t *server,
     client_target_t *target)
 {
@@ -43,15 +27,11 @@ static void send_eggs(poll_manager_t *pm, server_t *server,
 static void send_players(poll_manager_t *pm, server_t *server,
     client_target_t *target)
 {
-    pin_target_t *pinTarget = 0;
-
     for (client_t *cl = *target->clients; cl; cl = cl->next) {
         if (cl->egg && cl->team) {
-            pinTarget = malloc(sizeof(pin_target_t));
-            pinTarget->id = cl->id;
             gui_send(pm, server, PNW_ID, cl);
-            gui_send(pm, server, PIN_ID, pinTarget);
-            gui_send(pm, server, PLV_ID, pinTarget);
+            gui_send(pm, server, PIN_ID, cl);
+            gui_send(pm, server, PLV_ID, cl);
         }
     }
 }
@@ -82,6 +62,17 @@ static void inform_gui_connection(poll_manager_t *pm, server_t *server,
     gui_send(pm, server, EBO_ID, client->egg);
 }
 
+static void login_client(poll_manager_t *pm, server_t *server,
+    client_target_t *target, login_info_t *loginInfo)
+{
+    int dieEvent = time_unit_to_ms(LIVE_TIME, server->frequence);
+    event_data_t data = {.data = target->client, .eventType = ETERNAL};
+
+    client_send(pm, target->client, LOGIN_ID, loginInfo);
+    add_event_to_queue(target->client->permanentEventQueue,
+        (int[2]) {dieEvent, 0}, &loose_hp, &data);
+}
+
 static int execute_team(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command)
 {
@@ -99,7 +90,7 @@ static int execute_team(poll_manager_t *pollManager, server_t *server,
             target->client->id = server->totalConnections;
             server->totalConnections++;
             target->client->egg->socketId = target->client->id;
-            client_send(pollManager, target->client, LOGIN_ID, loginInfo);
+            login_client(pollManager, server, target, loginInfo);
             inform_gui_connection(pollManager, server, target->client);
             return EXECUTED;
         }

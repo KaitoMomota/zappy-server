@@ -27,6 +27,7 @@ struct client_s {
     int id;
     team_t *team;
     event_queue_t *eventQueue;
+    event_queue_t *permanentEventQueue;
     egg_t *egg;
     int socketId;
 };
