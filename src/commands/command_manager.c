@@ -5,6 +5,8 @@
 #include "commands/login_details.h"
 #include "utilitary.h"
 #include "command_list.h"
+#include "client.h"
+#include "server.h"
 #include "command.h"
 
 int unserialise_command(char **commandLine, void *data, server_t *server,
@@ -23,15 +25,54 @@ int unserialise_command(char **commandLine, void *data, server_t *server,
     return COULD_NOT_FIND_COMMAND;
 }
 
+static void send_eggs(poll_manager_t *pm, server_t *server,
+    client_target_t *target)
+{
+    enw_t *enw = 0;
+
+    for (team_t **teams = server->teams; *teams; teams++) {
+        for (egg_t *egg = (*teams)->eggs; egg; egg = egg->next) {
+            enw = malloc(sizeof(enw_t));
+            enw->playerId = -1;
+            enw->egg = egg;
+            gui_send(pm, server, ENW_ID, enw);
+        }
+    }
+}
+
+static void send_players(poll_manager_t *pm, server_t *server,
+    client_target_t *target)
+{
+    pin_target_t *pinTarget = 0;
+
+    for (client_t *cl = *target->clients; cl; cl = cl->next) {
+        if (cl->egg && cl->team) {
+            pinTarget = malloc(sizeof(pin_target_t));
+            pinTarget->id = cl->id;
+            gui_send(pm, server, PNW_ID, cl);
+            gui_send(pm, server, PIN_ID, pinTarget);
+            gui_send(pm, server, PLV_ID, pinTarget);
+        }
+    }
+}
+
 static int try_execute_gui(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command)
 {
-    if (!strcmp(command, GUI_NAME) && !server->gui) {
-        server->gui = target->client;
-        printf("%s\n", "[*] Could authentify as GUI !");
-        return EXECUTED;
-    }
-    return BAD_PARAMETERS;
+    enw_t *enw = 0;
+
+    if (strcmp(command, GUI_NAME) || server->gui)
+        return BAD_PARAMETERS;
+    server->gui = target->client;
+    printf("%s\n", "[*] Could authentify as GUI !");
+    gui_send(pollManager, server, MSZ_ID, server);
+    gui_send(pollManager, server, SGT_ID, server);
+    gui_send(pollManager, server, MCT_ID, server);
+    mct_execute(0, pollManager, server, target);
+    tna_execute(0, pollManager, server, target);
+    send_eggs(pollManager, server, target);
+    send_players(pollManager, server, target);
+    return EXECUTED;
 }
 
 static void inform_gui_connection(poll_manager_t *pm, server_t *server,
@@ -120,13 +161,6 @@ int execute_command(poll_manager_t *pm, server_t *server,
     return 0;
 }
 
-static command_queue_t *get_tail(command_queue_t *queue)
-{
-    while (queue && queue->next)
-        queue = queue->next;
-    return queue;
-}
-
 int write_commands(poll_manager_t *pollManager, server_t *server,
     client_target_t *target)
 {
@@ -149,13 +183,4 @@ int write_commands(poll_manager_t *pollManager, server_t *server,
         remove_command_from_queue(client, toDelete);
     }
     return 1;
-}
-
-int get_command_index_by_id(int id)
-{
-    for (int i = 0; i < COMMAND_SIZE; i++) {
-        if (commands[i].packetId == id)
-            return i;
-    }
-    return -1;
 }

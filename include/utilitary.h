@@ -1,6 +1,7 @@
 #ifndef UTILITARY_H_
     #define UTILITARY_H_
 
+    #include "client.h"
 
     #define MAX(a, b) ((a) > (b) ? (a) : (b))
     #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -13,5 +14,6 @@ char *strjoin(char *dest, char *src);
 int is_last_char(char *str, char c);
 int get_argc(char **argv);
 int count_digits(int number);
+command_queue_t *get_tail(command_queue_t *queue);
 
 #endif /* !UTILITARY_H_ */

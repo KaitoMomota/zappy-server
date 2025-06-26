@@ -13,6 +13,6 @@ void init_egg(egg_t *egg, map_t *map)
     egg->next = 0;
     egg->prev = 0;
     map->totalCreatedEggs++;
-    printf("[*] Egg [%d] at [%d %d] !\n", egg->eggId, egg->xPosition,
-        egg->yPosition);
+    printf("[*] Egg [%d] at [%d %d] with direction [%d] !\n",
+        egg->eggId, egg->xPosition, egg->yPosition, egg->direction);
 }

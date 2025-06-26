@@ -12,7 +12,7 @@ int ppo_serialise(void *data, int toWriteIn)
         return -1;
     return dprintf(toWriteIn, "%s #%d %d %d %d\n", PPO_NAME, client->id,
         client->egg->xPosition, client->egg->yPosition,
-        client->egg->direction);
+        client->egg->direction + 1);
 }
 
 int ppo_unserialise(char **command, void **data)

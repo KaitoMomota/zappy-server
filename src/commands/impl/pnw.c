@@ -8,6 +8,6 @@ int pnw_serialise(void *data, int toWriteIn)
     if (!client->egg || !client->team)
         return -1;
     return dprintf(toWriteIn, "%s #%d %d %d %d %d %s\n", PNW_NAME, client->id,
-        client->egg->xPosition, client->egg->yPosition, client->egg->direction,
-        client->level, client->team->teamName);
+        client->egg->xPosition, client->egg->yPosition,
+        client->egg->direction + 1, client->level, client->team->teamName);
 }
