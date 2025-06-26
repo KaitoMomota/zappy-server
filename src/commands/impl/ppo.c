@@ -34,6 +34,7 @@ int ppo_execute(void *data, poll_manager_t *pm, server_t *serv,
 {
     ppo_target_t *target = (ppo_target_t *) data;
 
+    (void) serv;
     for (client_t *client = *cl->clients; client; client = client->next) {
         if (client->id == target->id) {
             client_send(pm, cl->client, PPO_ID, client);

@@ -65,4 +65,5 @@ int sst_execute(void *data, poll_manager_t *pm, server_t *server,
     change_queues_frequency(server, sst->frequence);
     server->frequence = sst->frequence;
     client_send(pm, target->client, SST_ID, server);
+    return 1;
 }

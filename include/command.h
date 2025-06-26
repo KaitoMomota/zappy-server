@@ -78,7 +78,6 @@ int execute_command(poll_manager_t *pollManager, server_t *server,
 int unserialise_command(char **commandLine, void *data, server_t *server,
     client_t *client);
 int get_command_index_by_id(int id);
-int write_commands(poll_manager_t *pollManager, server_t *server,
-    client_target_t *target);
+int write_commands(client_target_t *target);
 
 #endif /* !COMMAND_H_ */

@@ -25,6 +25,7 @@ int inventory_unserialise(char **command, void **)
 int inventory_execute(void *, poll_manager_t *pm, server_t *server,
     client_target_t *cl)
 {
+    (void) server;
     client_send(pm, cl->client, INVENTORY_ID, cl->client);
     return 1;
 }

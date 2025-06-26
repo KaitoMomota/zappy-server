@@ -14,6 +14,7 @@ static int convert_to_k(direction_t dir)
         case BACKWARDS:
             return 7;
     }
+    return -1;
 }
 
 int push_serialise(void *pushData, int toWriteIn)

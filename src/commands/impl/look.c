@@ -25,7 +25,6 @@ static char *look_tiles_to_string(look_tile_t *obj, map_t *map,
 int look_serialise(void *data, int toWriteIn)
 {
     look_response_t *lookResponse = data;
-    tile_t *tile = 0;
     look_tile_t *obj = lookResponse->tiles;
     char *toWriteOut = look_tiles_to_string(obj, lookResponse->map,
         lookResponse->clients);
@@ -88,7 +87,6 @@ int look_execute(void *, poll_manager_t *pm, server_t *serv,
 {
     look_tile_t *cases = 0;
     int totalGridcases = 0;
-    int lookIndex = 0;
     int positions[DIRECTION_COUNT][4] = {
         {1, 0, 0, -1},
         {0, -1, 1, 0},

@@ -17,6 +17,7 @@ int connect_nbr_unserialise(char **commandLine, void **)
 int connect_nbr_execute(void *, poll_manager_t *pm, server_t *server,
     client_target_t *cl)
 {
+    (void) server;
     client_send(pm, cl->client, CONNECT_NBR_ID, cl->client->team);
     return 1;
 }

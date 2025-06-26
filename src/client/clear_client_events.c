@@ -3,8 +3,6 @@
 
 void clear_client_events(client_t *client)
 {
-    event_queue_t *currentQueue = 0;
-
     if (!client || !client->eventQueue)
         return;
     for (event_t *event = client->eventQueue->event; event;

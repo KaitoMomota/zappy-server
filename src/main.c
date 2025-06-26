@@ -17,6 +17,7 @@ static int assign_zappy_parser_to_server(zappy_args_t *parser,
     server->frequence = parser->frequences;
     create_map(&server->map, parser->width, parser->height);
     init_teams(server, parser->teams, parser->authorizedClients);
+    return 1;
 }
 
 static void add_server_events(server_t *server)
@@ -33,6 +34,8 @@ static void add_server_events(server_t *server)
 static int destroy_server(server_t *server, poll_manager_t *pm,
     client_t **clients, event_queue_manager_t **queueManager)
 {
+    (void) queueManager;
+    (void) clients;
     if (server->winningTeam)
         gui_send(pm, server, SEG_ID, server->winningTeam);
     return 0;

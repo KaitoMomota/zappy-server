@@ -9,8 +9,7 @@
 #include "server.h"
 #include "command.h"
 
-static void send_eggs(poll_manager_t *pm, server_t *server,
-    client_target_t *target)
+static void send_eggs(poll_manager_t *pm, server_t *server)
 {
     enw_t *enw = 0;
 
@@ -39,8 +38,6 @@ static void send_players(poll_manager_t *pm, server_t *server,
 static int try_execute_gui(poll_manager_t *pollManager, server_t *server,
     client_target_t *target, char *command)
 {
-    enw_t *enw = 0;
-
     if (strcmp(command, GUI_NAME) || server->gui)
         return BAD_PARAMETERS;
     server->gui = target->client;
@@ -50,7 +47,7 @@ static int try_execute_gui(poll_manager_t *pollManager, server_t *server,
     gui_send(pollManager, server, MCT_ID, server);
     mct_execute(0, pollManager, server, target);
     tna_execute(0, pollManager, server, target);
-    send_eggs(pollManager, server, target);
+    send_eggs(pollManager, server);
     send_players(pollManager, server, target);
     return EXECUTED;
 }
@@ -152,8 +149,7 @@ int execute_command(poll_manager_t *pm, server_t *server,
     return 0;
 }
 
-int write_commands(poll_manager_t *pollManager, server_t *server,
-    client_target_t *target)
+int write_commands(client_target_t *target)
 {
     client_t *client = target->client;
     command_queue_t *toDelete = 0;

@@ -50,13 +50,14 @@ static int poll_execute_client_commands(poll_manager_t *pollManager,
 }
 
 static int poll_send_client_commands(poll_manager_t *pollManager,
-    server_t *server, client_target_t *clientTarget)
+    client_target_t *clientTarget)
 {
     client_t *client = clientTarget->client;
 
-    write_commands(pollManager, server, clientTarget);
+    write_commands(clientTarget);
     if (!clientTarget->client->commandQueue)
         poll_edit_client_flags(pollManager, client, POLLIN);
+    return 1;
 }
 
 static void send_appropriate_response(server_t *server, client_t *client,
@@ -76,7 +77,7 @@ int poll_client(poll_manager_t *pollManager, server_t *server,
     client_t **clients, client_event_t *clientEvent)
 {
     char readBuffer[BUFFER_SIZE] = {0};
-    size_t readedChars = 0;
+    ssize_t readedChars = 0;
     client_target_t trgt = {.client = clientEvent->client, .clients = clients};
     int rsp = 1;
 
@@ -90,6 +91,6 @@ int poll_client(poll_manager_t *pollManager, server_t *server,
             server, &trgt, readBuffer));
     }
     if (clientEvent->event & POLLOUT)
-        poll_send_client_commands(pollManager, server, &trgt);
+        poll_send_client_commands(pollManager, &trgt);
     return rsp;
 }

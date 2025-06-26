@@ -4,28 +4,6 @@
 #include "item.h"
 #include "event_queue.h"
 
-static char *item_to_string(enum ItemType item)
-{
-    switch (item) {
-        case FOOD:
-            return "food";
-        case LINEMATE:
-            return "linemate";
-        case DERAUMERE:
-            return "deraumere";
-        case SIBUR:
-            return "sibur";
-        case MENDIANE:
-            return "mendiane";
-        case PHIRAS:
-            return "phiras";
-        case THYSTAME:
-            return "thystame";
-        default:
-            return "?";
-    }
-}
-
 static void spawn_item(map_t *map, item_type_t item, int howMuch)
 {
     int randomX = 0;

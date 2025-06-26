@@ -18,4 +18,5 @@ int item_to_id(item_type_t itemType)
         case THYSTAME:
             return 6;
     }
+    return -1;
 }

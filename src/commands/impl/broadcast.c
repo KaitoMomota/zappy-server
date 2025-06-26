@@ -77,7 +77,7 @@ static int are_in_same_position(client_t *c1, client_t *c2)
 }
 
 static broadcast_t *init_broadcast(client_t *emitter, client_t *target,
-    map_t *map, poll_manager_t *pm)
+    map_t *map)
 {
     int direction = are_in_same_position(emitter, target) ? 0 :
         (get_broadcast_direction(emitter, target, map) + 2 *
@@ -111,7 +111,7 @@ int broadcast_execute(void *data, poll_manager_t *pm, server_t *serv,
     for (client_t *client = *cl->clients; client; client = client->next) {
         if (client == cl->client || !client->egg)
             continue;
-        bc = init_broadcast(cl->client, client, &serv->map, pm);
+        bc = init_broadcast(cl->client, client, &serv->map);
         bc->message = (char *) data;
         client_send(pm, client, BROADCAST_ID, bc);
     }

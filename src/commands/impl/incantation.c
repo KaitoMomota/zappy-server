@@ -50,13 +50,11 @@ static void freeze_all_players_in_case(client_t *where, client_t **clients)
     }
 }
 
-static int has_enough_material(server_t *server, client_t **clients,
-    client_t *client)
+static int has_enough_material(server_t *server, client_t *client)
 {
     tile_t *tile = get_tile_at(&server->map, client->egg->xPosition,
         client->egg->yPosition);
     int incantationIndex = client->level - 1;
-    int playerCount = 0;
 
     for (int i = 0; i < ITEM_COUNT - 1; i++) {
         if (get_item_count_at_tile(tile, i) < incantations[incantationIndex]
@@ -85,8 +83,8 @@ static void add_client_to_incantation(incantation_command_t *command,
     command->players = player;
 }
 
-static incantation_command_t *create_incantation_data(server_t *server,
-    client_t *chief, client_t **clients, poll_manager_t *pm)
+static incantation_command_t *create_incantation_data(client_t *chief,
+    client_t **clients, poll_manager_t *pm)
 {
     incantation_command_t *command = malloc(sizeof(incantation_command_t));
     int xPosition = chief->egg->xPosition;
@@ -136,14 +134,13 @@ void perform_incantation(event_data_t *data, poll_manager_t *pm,
     int alivePlayers = calculate_alive_players_at(command, clients);
     int evolutionLevel = command->evolutionIndex;
     client_t *client = get_anyone_still_alive(command, clients);
-    client_t *unlock = 0;
     pie_t *pie = malloc(sizeof(pie_t));
 
     pie->xPosition = command->xLocation;
     pie->yPosition = command->yLocation;
     pie->result = 1;
     if (client && alivePlayers >= incantations[evolutionLevel].nbPlayers &&
-        has_enough_material(server, clients, client)) {
+        has_enough_material(server, client)) {
         make_incantation(pm, server, clients, command);
     } else {
         pie->result = 0;
@@ -158,12 +155,12 @@ int incantation_execute(void *, poll_manager_t *pm, server_t *server,
     incantation_command_t *command = 0;
     event_data_t data;
 
-    if (!has_enough_material(server, cl->clients, cl->client) ||
-            !has_enough_players(cl->client, cl->clients) ||
-            cl->client->level == 8)
+    if (!has_enough_material(server, cl->client) ||
+        !has_enough_players(cl->client, cl->clients) ||
+        cl->client->level == 8)
         return 0;
     freeze_all_players_in_case(cl->client, cl->clients);
-    command = create_incantation_data(server, cl->client, cl->clients, pm);
+    command = create_incantation_data(cl->client, cl->clients, pm);
     command->xLocation = cl->client->egg->xPosition;
     command->yLocation = cl->client->egg->yPosition;
     data = (event_data_t) {.data = command,
