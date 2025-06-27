@@ -89,9 +89,9 @@ int look_execute(void *, poll_manager_t *pm, server_t *serv,
     int totalGridcases = 0;
     int positions[DIRECTION_COUNT][4] = {
         {1, 0, 0, -1},
-        {0, -1, 1, 0},
+        {0, 1, 1, 0},
         {-1, 0, 0, 1},
-        {0, 1, -1, 0}
+        {0, -1, -1, 0}
     };
 
     if (!cl->client || !cl->client->egg)
