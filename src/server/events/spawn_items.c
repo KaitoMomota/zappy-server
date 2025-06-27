@@ -1,20 +1,30 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "map.h"
+#include "commands/bct.h"
 #include "item.h"
 #include "event_queue.h"
 
-static void spawn_item(map_t *map, item_type_t item, int howMuch)
+static void spawn_item(server_t *server, poll_manager_t *pm,
+    item_type_t item, int howMuch)
 {
     int randomX = 0;
     int randomY = 0;
     tile_t *tile = 0;
+    bct_response_t *response = 0;
 
     for (int i = 0; i < howMuch; i++) {
-        randomX = rand() % map->width;
-        randomY = rand() % map->height;
-        tile = get_tile_at(map, randomX, randomY);
-        add_item_at_tile(map, tile, item, 1);
+        randomX = rand() % server->map.width;
+        randomY = rand() % server->map.height;
+        tile = get_tile_at(&server->map, randomX, randomY);
+        add_item_at_tile(&server->map, tile, item, 1);
+    }
+    if (server->gui && howMuch) {
+        response = malloc(sizeof(bct_response_t));
+        response->xPosition = randomX;
+        response->yPosition = randomY;
+        response->tile = tile;
+        gui_send(pm, server, BCT_ID, response);
     }
 }
 
@@ -33,6 +43,6 @@ void spawn_items(event_data_t *data, poll_manager_t *pm, server_t *server,
             get_item_density(i);
         if (shouldSpawn < 0)
             continue;
-        spawn_item(&server->map, i, shouldSpawn - currentItems);
+        spawn_item(server, pm, i, shouldSpawn - currentItems);
     }
 }
