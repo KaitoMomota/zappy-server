@@ -34,6 +34,9 @@ static int has_enough_players(client_t *where, client_t **clients)
             client->level == level)
             count++;
     }
+    if (where->level == 7) {
+        printf("[X] This is how many i found on that incantation: :O %d\n", count);
+    }
     return count >= incantations[level - 1].nbPlayers;
 }
 
@@ -155,6 +158,9 @@ int incantation_execute(void *, poll_manager_t *pm, server_t *server,
     incantation_command_t *command = 0;
     event_data_t data;
 
+    if (cl->client->level == 7) {
+        printf("%s\n", "[X] LEVEL 7: Trying incantation..");
+    }
     if (!has_enough_material(server, cl->client) ||
         !has_enough_players(cl->client, cl->clients) ||
         cl->client->level == 8)

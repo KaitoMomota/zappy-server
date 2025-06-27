@@ -25,21 +25,21 @@ int broadcast_unserialise(char **args, void **arg)
 static int get_direction_by_normalised_vector(int nx, int ny)
 {
     if (nx == 0 && ny == -1)
-        return 1;
+        return 0;
     if (nx == -1 && ny == -1)
-        return 2;
+        return 1;
     if (nx == -1 && ny == 0)
-        return 3;
+        return 2;
     if (nx == -1 && ny == 1)
-        return 4;
+        return 3;
     if (nx == 0 && ny == 1)
-        return 5;
+        return 4;
     if (nx == 1 && ny == 1)
-        return 6;
+        return 5;
     if (nx == 1 && ny == 0)
-        return 7;
+        return 6;
     if (nx == 1 && ny == -1)
-        return 8;
+        return 7;
     return -1;
 }
 
@@ -79,13 +79,13 @@ static int are_in_same_position(client_t *c1, client_t *c2)
 static broadcast_t *init_broadcast(client_t *emitter, client_t *target,
     map_t *map)
 {
-    int direction = are_in_same_position(emitter, target) ? 0 :
-        (get_broadcast_direction(emitter, target, map) + 2 *
-        target->egg->direction) % 8;
+    int direction = 0;
     broadcast_t *broadcast = 0;
 
     if (direction == -1)
         return 0;
+    if (!are_in_same_position(emitter, target))
+        direction = broadcastHelper[target->egg->direction].meow[get_broadcast_direction(emitter, target, map)];
     broadcast = malloc(sizeof(broadcast_t));
     broadcast->direction = direction;
     return broadcast;

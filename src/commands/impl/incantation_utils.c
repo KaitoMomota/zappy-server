@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "event_queue.h"
 #include "incantation_list.h"
 #include "commands/pie.h"
@@ -22,12 +23,12 @@ client_t *get_anyone_still_alive(incantation_command_t *command,
 }
 
 static void remove_incantation_items(map_t *map,
-    incantation_command_t *command)
+    incantation_command_t *command, int incantationLevel)
 {
     for (int i = 0; i < ITEM_COUNT - 1; i++) {
         remove_item_at_tile(map, get_tile_at(map,
             command->xLocation, command->yLocation), i,
-            incantations[i].items[i]);
+            incantations[incantationLevel].items[i]);
     }
 }
 
@@ -70,6 +71,9 @@ void make_incantation(poll_manager_t *pm, server_t *server,
 {
     client_t *cl = 0;
 
+    if (command->evolutionIndex == 6) {
+        printf("%s\n", "[X] Y A UNE INCANTATION DE NIVEAU 7->8 BRO :O");
+    }
     for (incantation_players_t *player = command->players; player;
         player = player->next) {
             cl = get_client_by_fd(*clients, player->socketId);
@@ -86,6 +90,6 @@ void make_incantation(poll_manager_t *pm, server_t *server,
             if (cl)
                 unlock_event_queue(cl->eventQueue);
     }
-    remove_incantation_items(&server->map, command);
+    remove_incantation_items(&server->map, command, command->evolutionIndex);
     end_game_check(server, command, clients);
 }
