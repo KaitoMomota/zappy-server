@@ -2,5 +2,5 @@
 
 void lock_event_queue(event_queue_t *queue)
 {
-    // queue->isBlocked = 1;
+    queue->isBlocked = 1;
 }

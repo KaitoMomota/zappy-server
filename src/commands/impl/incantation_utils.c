@@ -59,7 +59,7 @@ static void end_game_check(server_t *server,
                 cl->team->levelMax++;
     }
     for (team_t **teams = server->teams; *teams; teams++) {
-        if ((*teams)->levelMax == 6) {
+        if ((*teams)->levelMax >= 6) {
             server->winningTeam = *teams;
             break;
         }
@@ -71,9 +71,6 @@ void make_incantation(poll_manager_t *pm, server_t *server,
 {
     client_t *cl = 0;
 
-    if (command->evolutionIndex == 6) {
-        printf("%s\n", "[X] Y A UNE INCANTATION DE NIVEAU 7->8 BRO :O");
-    }
     for (incantation_players_t *player = command->players; player;
         player = player->next) {
             cl = get_client_by_fd(*clients, player->socketId);

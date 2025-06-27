@@ -85,7 +85,8 @@ static broadcast_t *init_broadcast(client_t *emitter, client_t *target,
     if (direction == -1)
         return 0;
     if (!are_in_same_position(emitter, target))
-        direction = broadcastHelper[target->egg->direction].meow[get_broadcast_direction(emitter, target, map)];
+        direction = broadcastHelper[target->egg->direction].
+            tilesId[get_broadcast_direction(emitter, target, map)];
     broadcast = malloc(sizeof(broadcast_t));
     broadcast->direction = direction;
     return broadcast;

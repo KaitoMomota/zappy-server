@@ -7,10 +7,10 @@
     #define BROADCAST_TIME 7
     #define BROADCAST_NAME "Broadcast"
 
-    #define PLS_HELP 8
+    #define SURROUNDING_TILE_COUNT 8
 
 struct broadcast_help_s {
-    int meow[PLS_HELP];
+    int tilesId[SURROUNDING_TILE_COUNT];
 };
 typedef struct broadcast_help_s broadcast_help_t;
 

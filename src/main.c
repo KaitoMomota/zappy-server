@@ -36,8 +36,11 @@ static int destroy_server(server_t *server, poll_manager_t *pm,
 {
     (void) queueManager;
     (void) clients;
-    if (server->winningTeam)
+    if (server->winningTeam) {
         gui_send(pm, server, SEG_ID, server->winningTeam);
+        printf("The winning team is: %s, GG WP :D ! :3 >\\<",
+            server->winningTeam->teamName);
+    }
     return 0;
 }
 
