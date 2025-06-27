@@ -44,7 +44,6 @@ static int try_execute_gui(poll_manager_t *pollManager, server_t *server,
     printf("%s\n", "[*] Could authentify as GUI !");
     gui_send(pollManager, server, MSZ_ID, server);
     gui_send(pollManager, server, SGT_ID, server);
-    gui_send(pollManager, server, MCT_ID, server);
     mct_execute(0, pollManager, server, target);
     tna_execute(0, pollManager, server, target);
     send_eggs(pollManager, server);
