@@ -15,7 +15,7 @@ int add_event_to_queue(event_queue_t *queue, int data[2], void (*eventMethod)
     event->executedTimes = event->data.eventType == MAY_HAPPEN_A_FEW_TIME ?
         data[1] : 0;
     event->executed = 0;
-    event->executeIn = inHowMuchTime <= 50 ? 0 : inHowMuchTime;
+    event->executeIn = inHowMuchTime;
     event->executeInCpy = event->executeIn;
     event->next = 0;
     event->prev = 0;

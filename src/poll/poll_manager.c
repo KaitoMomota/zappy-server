@@ -41,6 +41,11 @@ static int execute_poll(poll_manager_t *pollManager, server_t *server,
     for (int i = 0; i < pollManager->pollSize; i++) {
         if (pollManager->polls[i].revents == 0)
             continue;
+        if ((pollManager->polls[i].revents & POLLHUP)) {
+            server_remove_client(server, pollManager, clients,
+            pollManager->polls[i].fd);
+            continue;
+        }
         if (is_server(&pollManager->polls[i], server))
             execute_poll_server(pollManager, server, clients, queueManager);
         else
