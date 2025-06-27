@@ -18,8 +18,8 @@ static void spawn_item(server_t *server, poll_manager_t *pm,
         randomY = rand() % server->map.height;
         tile = get_tile_at(&server->map, randomX, randomY);
         add_item_at_tile(&server->map, tile, item, 1);
-    }
-    if (server->gui && howMuch) {
+        if (!server->gui)
+            continue;
         response = malloc(sizeof(bct_response_t));
         response->xPosition = randomX;
         response->yPosition = randomY;
