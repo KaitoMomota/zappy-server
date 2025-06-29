@@ -14,8 +14,9 @@ char *pnw_serialise(void *data)
             client->egg->xPosition, client->egg->yPosition,
             client->egg->direction + 1, client->level, client->team->teamName);
     response = calloc(size + 1, sizeof(char));
-    snprintf(response, size + 1, "%s #%d %d %d %d %d %s\n", PNW_NAME, client->id,
-                client->egg->xPosition, client->egg->yPosition,
-                client->egg->direction + 1, client->level, client->team->teamName);
+    snprintf(response, size + 1, "%s #%d %d %d %d %d %s\n", PNW_NAME,
+            client->id, client->egg->xPosition, client->egg->yPosition,
+            client->egg->direction + 1, client->level,
+            client->team->teamName);
     return response;
 }

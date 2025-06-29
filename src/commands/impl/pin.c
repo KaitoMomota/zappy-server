@@ -19,12 +19,12 @@ char *pin_serialise(void *data)
         client->inventory[MENDIANE], client->inventory[PHIRAS],
         client->inventory[THYSTAME]);
     response = calloc(size + 1, sizeof(char));
-    snprintf(response, size + 1, "%s #%d %d %d %d %d %d %d %d %d %d\n", PIN_NAME,
-            client->id, client->egg->xPosition, client->egg->yPosition,
-            client->inventory[FOOD], client->inventory[LINEMATE],
-            client->inventory[DERAUMERE], client->inventory[SIBUR],
-            client->inventory[MENDIANE], client->inventory[PHIRAS],
-            client->inventory[THYSTAME]);
+    snprintf(response, size + 1, "%s #%d %d %d %d %d %d %d %d %d %d\n",
+            PIN_NAME, client->id, client->egg->xPosition,
+            client->egg->yPosition, client->inventory[FOOD],
+            client->inventory[LINEMATE], client->inventory[DERAUMERE],
+            client->inventory[SIBUR], client->inventory[MENDIANE],
+            client->inventory[PHIRAS], client->inventory[THYSTAME]);
     return response;
 }
 

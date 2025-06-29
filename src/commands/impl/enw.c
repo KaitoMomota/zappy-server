@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "commands/enw.h"
 
 char *enw_serialise(void *data)

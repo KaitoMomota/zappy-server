@@ -17,14 +17,13 @@ char *inventory_serialise(void *data)
     char *response = calloc(size + 1, sizeof(char));
 
     snprintf(response, size + 1,
-            "[%s %d, %s %d, %s %d, %s %d, %s %d, %s %d, %s %d]\n",
-            "food", client->inventory[FOOD],
-            "linemate", client->inventory[LINEMATE],
-            "deraumere", client->inventory[DERAUMERE],
-            "sibur", client->inventory[SIBUR],
-            "mendiane", client->inventory[MENDIANE],
-            "phiras", client->inventory[PHIRAS],
-            "thystame", client->inventory[THYSTAME]);
+        "[%s %d, %s %d, %s %d, %s %d, %s %d, %s %d, %s %d]\n",
+        "food", client->inventory[FOOD], "linemate",
+        client->inventory[LINEMATE], "deraumere",
+        client->inventory[DERAUMERE], "sibur",
+        client->inventory[SIBUR], "mendiane",
+        client->inventory[MENDIANE], "phiras",
+        client->inventory[PHIRAS], "thystame", client->inventory[THYSTAME]);
     return response;
 }
 

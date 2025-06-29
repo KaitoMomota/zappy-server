@@ -76,10 +76,10 @@ void make_incantation(poll_manager_t *pm, server_t *server,
             cl = get_client_by_fd(*clients, player->socketId);
             if (cl && cl->egg && cl->egg->xPosition == command->xLocation &&
                     cl->egg->yPosition == command->yLocation) {
+                cl->level++;
+                gui_send(pm, server, PLV_ID, cl);
                 client_send(pm, cl, INCANTATION_ID,
                     cl);
-                gui_send(pm, server, PLV_ID, cl);
-                cl->level++;
             }
             if (cl && cl->egg && ((cl->egg->yPosition != command->yLocation) ||
                 (cl->egg->xPosition != command->xLocation)))

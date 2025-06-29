@@ -1,3 +1,4 @@
+#include <string.h>
 #include "commands/ko.h"
 #include <stdio.h>
 
