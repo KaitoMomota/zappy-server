@@ -36,8 +36,8 @@ static int destroy_server(server_t *server, poll_manager_t *pm,
 {
     (void) queueManager;
     (void) clients;
+    (void) pm;
     if (server->winningTeam) {
-        gui_send(pm, server, SEG_ID, server->winningTeam);
         printf("The winning team is: %s, GG WP :D ! :3 >\\<\n",
             server->winningTeam->teamName);
     }
@@ -46,26 +46,26 @@ static int destroy_server(server_t *server, poll_manager_t *pm,
 
 static int run_server(zappy_args_t *parser)
 {
-    server_t server;
+    server_t srv;
     client_t *clients = 0;
     poll_manager_t pollManager;
     event_queue_manager_t *queueManager = 0;
 
-    init_server(&server);
-    assign_zappy_parser_to_server(parser, &server);
-    open_server(&server);
-    if (!server.isOpen) {
+    init_server(&srv);
+    assign_zappy_parser_to_server(parser, &srv);
+    open_server(&srv);
+    if (!srv.isOpen) {
         fprintf(stderr, "%s at %d, %s..\n",
-            COULD_NOT_OPEN_SERVER, server.port, ABORTING_STR);
+            COULD_NOT_OPEN_SERVER, srv.port, ABORTING_STR);
         return 84;
     }
     poll_init(&pollManager);
-    poll_add_server(&pollManager, &server);
-    queueManager = server.eventManager;
-    add_server_events(&server);
-    while (!server.winningTeam)
-        poll_loop(&pollManager, &server, &clients, &queueManager);
-    return destroy_server(&server, &pollManager, &clients, &queueManager);
+    poll_add_server(&pollManager, &srv);
+    queueManager = srv.eventManager;
+    add_server_events(&srv);
+    while (!srv.winningTeam || (srv.gui && *srv.gui->sendBuffer.buffer))
+        poll_loop(&pollManager, &srv, &clients, &queueManager);
+    return destroy_server(&srv, &pollManager, &clients, &queueManager);
 }
 
 int main(int argc, char **argv)

@@ -47,7 +47,7 @@ void cancel_incantation(incantation_command_t *command, client_t **clients,
     }
 }
 
-static void end_game_check(server_t *server,
+static void end_game_check(poll_manager_t *pm, server_t *server,
     incantation_command_t *command, client_t **clients)
 {
     client_t *cl = 0;
@@ -58,10 +58,11 @@ static void end_game_check(server_t *server,
             if (cl && cl->team && cl->level == 8)
                 cl->team->levelMax++;
     }
-    for (team_t **teams = server->teams; *teams; teams++) {
+    for (team_t **teams = server->teams; *teams && !server->winningTeam;
+        teams++) {
         if ((*teams)->levelMax >= 6) {
             server->winningTeam = *teams;
-            break;
+            gui_send(pm, server, SEG_ID, server->winningTeam);
         }
     }
 }
@@ -88,5 +89,5 @@ void make_incantation(poll_manager_t *pm, server_t *server,
                 unlock_event_queue(cl->eventQueue);
     }
     remove_incantation_items(&server->map, command, command->evolutionIndex);
-    end_game_check(server, command, clients);
+    end_game_check(pm, server, command, clients);
 }
