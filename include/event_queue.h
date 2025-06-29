@@ -68,5 +68,6 @@ void execute_command_handler(event_data_t *data, poll_manager_t *pm,
     server_t *server, client_t **clients);
 void loose_hp(event_data_t *data, poll_manager_t *pm, server_t *server,
     client_t **clients);
+void kill_player(poll_manager_t *pm, client_t *client);
 
 #endif /* !EVENT_H_ */

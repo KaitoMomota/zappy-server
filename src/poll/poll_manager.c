@@ -35,6 +35,22 @@ static void execute_poll_server(poll_manager_t *pollManager, server_t *server,
     }
 }
 
+static int kill_dead_players(poll_manager_t *pollManager, server_t *server,
+    client_t **clients)
+{
+    client_t *client = *clients;
+    client_t *toRemove = 0;
+
+    while (client) {
+        toRemove = client;
+        client = client->next;
+        if (toRemove->isDead && !(*toRemove->sendBuffer.buffer))
+            server_remove_client(server, pollManager, clients,
+                toRemove->socketId);
+    }
+    return 1;
+}
+
 static int execute_poll(poll_manager_t *pollManager, server_t *server,
     client_t **clients, event_queue_manager_t **queueManager)
 {
@@ -47,7 +63,7 @@ static int execute_poll(poll_manager_t *pollManager, server_t *server,
             execute_poll_client(pollManager, server, clients,
                 &pollManager->polls[i]);
     }
-    return 1;
+    return kill_dead_players(pollManager, server, clients);
 }
 
 int execute_events(server_t *server, client_t **clients,

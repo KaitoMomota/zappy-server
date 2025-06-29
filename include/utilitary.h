@@ -14,6 +14,5 @@ char *strjoin(char *dest, char *src);
 int is_last_char(char *str, char c);
 int get_argc(char **argv);
 int count_digits(int number);
-command_queue_t *get_tail(command_queue_t *queue);
 
 #endif /* !UTILITARY_H_ */

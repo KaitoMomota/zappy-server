@@ -13,8 +13,9 @@ void loose_hp(event_data_t *data, poll_manager_t *pm, server_t *server,
 {
     client_t *client = data->data;
 
+    (void) clients;
     if (client->inventory[FOOD] <= 0) {
-        server_remove_client(server, pm, clients, client->socketId);
+        kill_player(pm, client);
         return;
     }
     remove_from_inventory(client, FOOD, 1);

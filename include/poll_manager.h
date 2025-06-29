@@ -42,8 +42,8 @@ int poll_edit_client_flags(poll_manager_t *poll, client_t *client,
 
 int server_add_client(poll_manager_t *poll, client_t **clients, int socketId,
     short flags);
-client_t *server_add_client_with_packets(poll_manager_t *poll,
-    client_t **clients, int datas[2], command_queue_t *commands);
+client_t *server_add_client_with_packet(poll_manager_t *poll,
+    client_t **clients, int datas[2], int packetId);
 
 client_t *poll_server(poll_manager_t *poll, server_t *server,
     client_t **clients);

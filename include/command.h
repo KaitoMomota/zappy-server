@@ -50,6 +50,7 @@
     #define SMG_ID 40
     #define SUC_ID 41
     #define SBP_ID 42
+    #define DEAD_ID 43
 
 enum CommandType {
     ADMIN_COMMAND, PLAYER_COMMAND
