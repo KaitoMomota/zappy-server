@@ -139,7 +139,7 @@ int execute_command(poll_manager_t *pm, server_t *server,
     target->client->buffer = 0;
     commandLine = str_split(executeCommand, " \t");
     if (!target->client->egg && target->client != server->gui)
-        return execute_team(pm, server, target, command);
+        return execute_team(pm, server, target, executeCommand);
     printf("[!] Executing command: %s\n", executeCommand);
     result = unserialise_command(commandLine, &data, server, target->client);
     if (result != EXECUTED)
