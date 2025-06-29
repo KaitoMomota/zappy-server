@@ -5,6 +5,6 @@
 
     #define PNW_NAME "pnw"
 
-int pnw_serialise(void *, int toWriteIn);
+char *pnw_serialise(void *data);
 
 #endif /* !PNW_H_ */

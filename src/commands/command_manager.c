@@ -1,6 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 #include "event_queue.h"
 #include "commands/login_details.h"
 #include "utilitary.h"
@@ -152,22 +153,11 @@ int execute_command(poll_manager_t *pm, server_t *server,
 int write_commands(client_target_t *target)
 {
     client_t *client = target->client;
-    command_queue_t *toDelete = 0;
-    command_queue_t *toSend = get_tail(client->commandQueue);
-    int index = 0;
+    ssize_t writtenChars = 0;
 
-    while (toSend) {
-        index = get_command_index_by_id(toSend->packetId);
-        if (index == -1) {
-            fprintf(stderr, "Could not find packet [%d] to send, skipping..\n",
-                toSend->packetId);
-            continue;
-        }
-        if (commands[index].serialise(toSend->data, client->socketId) == -1)
-            break;
-        toDelete = toSend;
-        toSend = toSend->prev;
-        remove_command_from_queue(client, toDelete);
-    }
+    writtenChars = write(client->socketId, client->sendBuffer.buffer,
+        strlen(client->sendBuffer.buffer));
+    client->sendBuffer.buffer += writtenChars;
+    reset_buffer(&client->sendBuffer);
     return 1;
 }

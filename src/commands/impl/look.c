@@ -22,14 +22,14 @@ static char *look_tiles_to_string(look_tile_t *obj, map_t *map,
     return toReturn;
 }
 
-int look_serialise(void *data, int toWriteIn)
+char *look_serialise(void *data)
 {
     look_response_t *lookResponse = data;
     look_tile_t *obj = lookResponse->tiles;
     char *toWriteOut = look_tiles_to_string(obj, lookResponse->map,
         lookResponse->clients);
 
-    return dprintf(toWriteIn, "%s\n", toWriteOut);
+    return toWriteOut;
 }
 
 int look_unserialise(char **command, void **)

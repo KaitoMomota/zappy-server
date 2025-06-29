@@ -1,13 +1,18 @@
 #include "commands/msz.h"
+#include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
 
-int msz_serialise(void *data, int toWriteIn)
+char *msz_serialise(void *data)
 {
     server_t *server = (server_t *) data;
-
-    return dprintf(toWriteIn, "%s %d %d\n", MSZ_NAME, server->map.width,
+    int size = snprintf(NULL, 0, "%s %d %d\n", MSZ_NAME, server->map.width,
         server->map.height);
+    char *response = calloc(size + 1, sizeof(char));
+
+    snprintf(response, size + 1, "%s %d %d\n", MSZ_NAME, server->map.width,
+        server->map.height);
+    return response;
 }
 
 int msz_unserialise(char **command, void **)

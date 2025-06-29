@@ -5,11 +5,14 @@
 #include <string.h>
 #include <stdlib.h>
 
-int sst_serialise(void *data, int toWriteIn)
+char *sst_serialise(void *data)
 {
     server_t *server = (server_t *) data;
+    int size = snprintf(NULL, 0, "%s %d\n", SST_NAME, server->frequence);
+    char *result = calloc(size + 1, sizeof(char));
 
-    return dprintf(toWriteIn, "%s %d\n", SST_NAME, server->frequence);
+    snprintf(result, size + 1, "%s %d\n", SST_NAME, server->frequence);
+    return result;
 }
 
 int sst_unserialise(char **command, void **data)

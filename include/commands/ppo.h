@@ -10,7 +10,7 @@ struct ppo_target_s {
 };
 typedef struct ppo_target_s ppo_target_t;
 
-int ppo_serialise(void *, int toWriteIn);
+char *ppo_serialise(void *data);
 int ppo_unserialise(char **, void **);
 int ppo_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

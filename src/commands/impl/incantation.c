@@ -9,11 +9,14 @@
 #include <string.h>
 #include <stdlib.h>
 
-int incantation_serialise(void *data, int toWriteIn)
+char *incantation_serialise(void *data)
 {
     client_t *client = (client_t *) data;
+    int size = snprintf(NULL, 0, "%s: %d\n", CURRENT_LEVEL, client->level);
+    char *response = calloc(size + 1, sizeof(char));
 
-    return dprintf(toWriteIn, "%s: %d\n", CURRENT_LEVEL, client->level);
+    snprintf(response, size + 1, "%s: %d\n", CURRENT_LEVEL, client->level);
+    return response;
 }
 
 int incantation_unserialise(char **commandLine, void **)

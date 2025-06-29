@@ -6,7 +6,7 @@
 
     #define MCT_NAME "mct"
 
-int mct_serialise(void *, int toWriteIn);
+char *mct_serialise(void *);
 int mct_unserialise(char **, void **);
 int mct_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

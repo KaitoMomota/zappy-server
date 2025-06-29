@@ -10,6 +10,6 @@ struct edi_s {
 };
 typedef struct edi_s edi_t;
 
-int edi_serialise(void *, int toWriteIn);
+char *edi_serialise(void *);
 
 #endif /* !EDI_H_ */

@@ -4,9 +4,9 @@
 #include <stdio.h>
 #include <string.h>
 
-int left_serialise(void *, int toWriteIn)
+char *left_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", LEFT_NAME);
+    return strdup("Left\n");
 }
 
 int left_unserialise(char **commandLine, void **)

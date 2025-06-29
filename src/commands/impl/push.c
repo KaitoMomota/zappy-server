@@ -1,4 +1,5 @@
 #include "commands/push.h"
+#include <stdlib.h>
 #include "commands/eject.h"
 #include <stdio.h>
 
@@ -17,10 +18,14 @@ static int convert_to_k(direction_t dir)
     return -1;
 }
 
-int push_serialise(void *pushData, int toWriteIn)
+char *push_serialise(void *pushData)
 {
     push_event_t *pushEvent = (push_event_t *) pushData;
-
-    return dprintf(toWriteIn, "%s: %d\n", EJECT_INFO,
+    int size = snprintf(NULL, 0, "%s: %d\n", EJECT_INFO,
         convert_to_k(pushEvent->dir));
+    char *response = calloc(size + 1, sizeof(char));
+
+    snprintf(response, size + 1, "%s: %d\n", EJECT_INFO,
+            convert_to_k(pushEvent->dir));
+    return response;
 }

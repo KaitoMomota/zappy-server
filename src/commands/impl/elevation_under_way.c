@@ -1,7 +1,8 @@
 #include "commands/incantation.h"
+#include <string.h>
 #include <stdio.h>
 
-int elevation_under_way_serialise(void *, int toWriteIn)
+char *elevation_under_way_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", ELEVATION_UNDER_WAY);
+    return strdup(ELEVATION_UNDER_WAY);
 }

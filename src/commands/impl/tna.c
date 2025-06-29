@@ -1,12 +1,16 @@
 #include "commands/tna.h"
 #include <string.h>
+#include <stdlib.h>
 #include <stdio.h>
 
-int tna_serialise(void *data, int toWriteIn)
+char *tna_serialise(void *data)
 {
     team_t *team = (team_t *) data;
+    int size = snprintf(NULL, 0, "%s %s\n", TNA_NAME, team->teamName);
+    char *result = calloc(size + 1, sizeof(char));
 
-    return dprintf(toWriteIn, "%s %s\n", TNA_NAME, team->teamName);
+    snprintf(result, size + 1, "%s %s\n", TNA_NAME, team->teamName);
+    return result;
 }
 
 int tna_unserialise(char **command, void **)

@@ -6,7 +6,7 @@
     #define LEFT_TIME 7
     #define LEFT_NAME "Left"
 
-int left_serialise(void *, int toWriteIn);
+char *left_serialise(void *);
 int left_unserialise(char **, void **);
 int left_execute(void *, poll_manager_t *, server_t *, client_target_t *);
 

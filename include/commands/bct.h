@@ -18,7 +18,7 @@ struct bct_s {
 };
 typedef struct bct_s bct_t;
 
-int bct_serialise(void *, int toWriteIn);
+char *bct_serialise(void *);
 int bct_unserialise(char **, void **);
 int bct_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

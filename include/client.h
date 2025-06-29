@@ -4,6 +4,8 @@
     #include "team.h"
     #include "item.h"
 
+    #define SEND_BUFFER_FIRST_SIZE 50
+
     #define LIVE_TIME 126
     #define GUI_NAME "GRAPHIC"
 
@@ -17,11 +19,20 @@ typedef struct command_queue_s command_queue_t;
 
 typedef struct event_queue_s event_queue_t;
 
+struct send_buffer_s {
+    char *buffer;
+    char *bufferCpy;
+    int size;
+    int maxSize;
+};
+typedef struct send_buffer_s send_buffer_t;
+
 struct client_s {
     char *buffer;
     struct client_s *next;
     struct client_s *prev;
     command_queue_t *commandQueue;
+    send_buffer_t sendBuffer;
     int inventory[ITEM_COUNT];
     int level;
     int id;
@@ -67,5 +78,11 @@ int has_in_inventory(client_t *client, item_type_t itemType,
 void remove_from_inventory(client_t *client, item_type_t itemType,
     int howMuch);
 int get_client_command_queue_size(client_t *client);
+
+void init_send_buffer(send_buffer_t *sendBuffer);
+void grow_buffer(send_buffer_t *sendBuffer);
+void put_char_inside_buffer(send_buffer_t *sendBuffer, char c);
+void put_inside_buffer(send_buffer_t *sendBuffer, char *str);
+void reset_buffer(send_buffer_t *sendBuffer);
 
 #endif /* !CLIENT_H_ */

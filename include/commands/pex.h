@@ -5,6 +5,6 @@
 
     #define PEX_NAME "pex"
 
-int pex_serialise(void *, int toWriteIn);
+char *pex_serialise(void *data);
 
 #endif /* !PEX_H_ */

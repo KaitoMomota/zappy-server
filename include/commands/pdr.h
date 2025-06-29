@@ -11,6 +11,6 @@ struct pdr_s {
 };
 typedef struct pdr_s pdr_t;
 
-int pdr_serialise(void *, int toWriteIn);
+char *pdr_serialise(void *data);
 
 #endif /* !PDR_H_ */

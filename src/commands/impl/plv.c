@@ -4,12 +4,16 @@
 #include "commands/plv.h"
 #include "utilitary.h"
 
-int plv_serialise(void *data, int toWriteIn)
+char *plv_serialise(void *data)
 {
     client_t *client = (client_t *) data;
-
-    return dprintf(toWriteIn, "%s #%d %d\n", PLV_NAME, client->id,
+    int size = snprintf(NULL, 0, "%s #%d %d\n", PLV_NAME, client->id,
         client->level);
+    char *response = calloc(size + 1, sizeof(char));
+
+    snprintf(response, size + 1, "%s #%d %d\n", PLV_NAME, client->id,
+            client->level);
+    return response;
 }
 
 int plv_unserialise(char **command, void **data)

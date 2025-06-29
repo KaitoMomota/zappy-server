@@ -7,9 +7,9 @@
 #include "commands/bct.h"
 #include "commands/take.h"
 
-int take_serialise(void *, int toWriteIn)
+char *take_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", TAKE_NAME);
+    return strdup("Take\n");
 }
 
 int take_unserialise(char **str, void **data)

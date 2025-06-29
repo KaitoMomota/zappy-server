@@ -6,7 +6,7 @@
     #define FORK_NAME "Fork"
     #define FORK_TIME 42
 
-int fork_serialise(void *, int toWriteIn);
+char *fork_serialise(void *);
 int fork_unserialise(char **, void **);
 int fork_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

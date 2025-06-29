@@ -1,7 +1,8 @@
 #include "commands/ok.h"
+#include <string.h>
 #include <stdio.h>
 
-int ok_serialise(void *, int toWriteIn)
+char *ok_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", OK_NAME);
+    return strdup("ok\n");
 }

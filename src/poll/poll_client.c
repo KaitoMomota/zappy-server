@@ -55,7 +55,7 @@ static int poll_send_client_commands(poll_manager_t *pollManager,
     client_t *client = clientTarget->client;
 
     write_commands(clientTarget);
-    if (!clientTarget->client->commandQueue)
+    if (!(*client->sendBuffer.buffer))
         poll_edit_client_flags(pollManager, client, POLLIN);
     return 1;
 }

@@ -57,7 +57,7 @@ enum CommandType {
 
 struct command_s {
     char *commandName;
-    int (*serialise)(void *, int);
+    char *(*serialise)(void *);
     int (*unserialise)(char **, void **);
     int (*execute)(void *, poll_manager_t *, server_t *, client_target_t *);
     enum CommandType commandType;

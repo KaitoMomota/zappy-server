@@ -25,7 +25,7 @@ char *tiles_to_string(tile_t **tiles, int size, client_t *clients,
     char *createdString = 0;
     int index = 1;
 
-    tilesString = calloc(total + 3, sizeof(char));
+    tilesString = calloc(total + 4, sizeof(char));
     tilesString[0] = '[';
     for (int i = 0; i < size; i++) {
         if (i != 0) {
@@ -38,6 +38,6 @@ char *tiles_to_string(tile_t **tiles, int size, client_t *clients,
         index += strlen(createdString);
         free(createdString);
     }
-    tilesString[index] = ']';
+    memcpy(tilesString + index, "]\n", sizeof(char) * 2);
     return tilesString;
 }

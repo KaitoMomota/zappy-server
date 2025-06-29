@@ -20,7 +20,7 @@ struct look_response_s {
 };
 typedef struct look_response_s look_response_t;
 
-int look_serialise(void *, int toWriteIn);
+char *look_serialise(void *data);
 int look_unserialise(char **, void **);
 int look_execute(void *, poll_manager_t *, server_t *, client_target_t *);
 

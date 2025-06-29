@@ -21,7 +21,7 @@ static const broadcast_help_t broadcastHelper[] = {
     {{7, 8, 1, 2, 3, 4, 5, 6}}
 };
 
-int broadcast_serialise(void *, int toWriteIn);
+char *broadcast_serialise(void *);
 int broadcast_unserialise(char **, void **);
 int broadcast_execute(void *, poll_manager_t *, server_t *, client_target_t *);
 

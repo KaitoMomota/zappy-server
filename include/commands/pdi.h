@@ -10,6 +10,6 @@ struct pdi_s {
 };
 typedef struct pdi_s pdi_t;
 
-int pdi_serialise(void *, int toWriteIn);
+char *pdi_serialise(void *data);
 
 #endif /* !PDI_H_ */

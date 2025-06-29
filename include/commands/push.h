@@ -6,7 +6,7 @@
 
     #define PUSH_NAME "push"
 
-int push_serialise(void *, int toWriteIn);
+char *push_serialise(void *pushData);
 
 
 #endif /* !PUSH_H_ */

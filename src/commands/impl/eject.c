@@ -3,9 +3,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-int eject_serialise(void *, int toWriteIn)
+char *eject_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", EJECT_NAME);
+    return strdup("Eject\n");
 }
 
 int eject_unserialise(char **str, void **)

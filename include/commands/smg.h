@@ -5,6 +5,6 @@
 
     #define SMG_NAME "smg"
 
-int smg_serialise(void *, int toWriteIn);
+char *smg_serialise(void *data);
 
 #endif /* !SMG_H_ */

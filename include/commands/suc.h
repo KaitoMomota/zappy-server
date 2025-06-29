@@ -3,6 +3,6 @@
 
     #define SUC_NAME "suc"
 
-int suc_serialise(void *, int toWriteIn);
+char *suc_serialise(void *);
 
 #endif /* !SUC_H_ */

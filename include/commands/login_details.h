@@ -17,6 +17,6 @@ typedef struct login_info_s login_info_t;
 
 login_info_t *create_login_info(server_t *server);
 
-int login_serialise(void *, int toWriteIn);
+char *login_serialise(void *data);
 
 #endif /* !LOGIN_DETAILS_H_ */

@@ -18,6 +18,7 @@ void init_client(client_t *client, int socketId)
     client->id = -1;
     client->permanentEventQueue = 0;
     memset(client->inventory, 0, sizeof(int) * ITEM_COUNT);
+    init_send_buffer(&client->sendBuffer);
     client->inventory[FOOD] = 10;
 }
 

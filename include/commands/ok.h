@@ -3,6 +3,6 @@
 
     #define OK_NAME "ok"
 
-int ok_serialise(void *, int toWriteIn);
+char *ok_serialise(void *);
 
 #endif /* !OK_H_ */

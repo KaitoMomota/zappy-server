@@ -5,6 +5,6 @@
 
     #define SEG_NAME "seg"
 
-int seg_serialise(void *, int toWriteIn);
+char *seg_serialise(void *data);
 
 #endif /* !SEG_H_ */

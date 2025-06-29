@@ -6,7 +6,7 @@
     #define INVENTORY_TIME 1
     #define INVENTORY_NAME "Inventory"
 
-int inventory_serialise(void *, int toWriteIn);
+char *inventory_serialise(void *);
 int inventory_unserialise(char **, void **);
 int inventory_execute(void *, poll_manager_t *, server_t *, client_target_t *);
 

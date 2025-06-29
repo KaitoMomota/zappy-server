@@ -4,19 +4,24 @@
 #include <string.h>
 #include <stdio.h>
 
-int bct_serialise(void *data, int toWriteIn)
+char *bct_serialise(void *data)
 {
     bct_response_t *response = (bct_response_t *) data;
-
-    return dprintf(toWriteIn, "%s %d %d %d %d %d %d %d %d %d\n", BCT_NAME,
+    int size = snprintf(NULL, 0, "%s %d %d %d %d %d %d %d %d %d\n", BCT_NAME,
         response->xPosition, response->yPosition,
-        response->tile->items[FOOD],
-        response->tile->items[LINEMATE],
-        response->tile->items[DERAUMERE],
-        response->tile->items[SIBUR],
-        response->tile->items[MENDIANE],
-        response->tile->items[PHIRAS],
+        response->tile->items[FOOD], response->tile->items[LINEMATE],
+        response->tile->items[DERAUMERE], response->tile->items[SIBUR],
+        response->tile->items[MENDIANE], response->tile->items[PHIRAS],
         response->tile->items[THYSTAME]);
+    char *rsp = calloc(size + 1, sizeof(char));
+
+    snprintf(rsp, size + 1, "%s %d %d %d %d %d %d %d %d %d\n", BCT_NAME,
+        response->xPosition, response->yPosition,
+        response->tile->items[FOOD], response->tile->items[LINEMATE],
+        response->tile->items[DERAUMERE], response->tile->items[SIBUR],
+        response->tile->items[MENDIANE], response->tile->items[PHIRAS],
+        response->tile->items[THYSTAME]);
+    return rsp;
 }
 
 int bct_unserialise(char **command, void **data)

@@ -1,7 +1,8 @@
 #include "commands/sbp.h"
 #include <stdio.h>
+#include <string.h>
 
-int sbp_serialise(void *, int toWriteIn)
+char *sbp_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", SBP_NAME);
+    return strdup("sbp\n");
 }

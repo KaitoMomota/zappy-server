@@ -3,6 +3,6 @@
 
     #define KO_NAME "ko"
 
-int ko_serialise(void *, int toWriteIn);
+char *ko_serialise(void *);
 
 #endif /* !KO_H_ */

@@ -11,6 +11,6 @@ struct pbc_s {
 };
 typedef struct pbc_s pbc_t;
 
-int pbc_serialise(void *, int toWriteIn);
+char *pbc_serialise(void *data);
 
 #endif /* !PBC_H_ */

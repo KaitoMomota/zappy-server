@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-int welcome_serialise(void *, int toWriteIn)
+char *welcome_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", WELCOME_NAME);
+    return strdup("WELCOME\n");
 }

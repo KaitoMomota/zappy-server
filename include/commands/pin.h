@@ -8,7 +8,7 @@
 
 typedef struct ppo_target_s pin_target_t;
 
-int pin_serialise(void *, int toWriteIn);
+char *pin_serialise(void *data);
 int pin_unserialise(char **, void **);
 int pin_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

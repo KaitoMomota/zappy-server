@@ -5,7 +5,7 @@
 
     #define TNA_NAME "tna"
 
-int tna_serialise(void *, int toWriteIn);
+char *tna_serialise(void *data);
 int tna_unserialise(char **, void **);
 int tna_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

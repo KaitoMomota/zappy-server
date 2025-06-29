@@ -4,7 +4,7 @@
     #include "command.h"
 
     #define INCANTATION_NAME "Incantation"
-    #define ELEVATION_UNDER_WAY "Elevation underway"
+    #define ELEVATION_UNDER_WAY "Elevation underway\n"
     #define CURRENT_LEVEL "Current level"
     #define INCANTATION_TIME 0
     #define INCANTATION_PROCESS_TIME 300
@@ -24,8 +24,8 @@ struct incantation_command_s {
 };
 typedef struct incantation_command_s incantation_command_t;
 
-int elevation_under_way_serialise(void *, int toWriteIn);
-int incantation_serialise(void *, int toWriteIn);
+char *elevation_under_way_serialise(void *);
+char *incantation_serialise(void *);
 int incantation_unserialise(char **, void **);
 int incantation_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

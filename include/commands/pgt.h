@@ -8,6 +8,6 @@
 
 typedef struct pdr_s pgt_t;
 
-int pgt_serialise(void *, int toWriteIn);
+char *pgt_serialise(void *data);
 
 #endif /* !PGT_H_ */

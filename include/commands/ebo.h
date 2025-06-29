@@ -5,6 +5,6 @@
 
     #define EBO_NAME "ebo"
 
-int ebo_serialise(void *, int toWriteIn);
+char *ebo_serialise(void *);
 
 #endif /* !EBO_H_ */

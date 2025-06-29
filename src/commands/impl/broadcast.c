@@ -6,12 +6,16 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int broadcast_serialise(void *data, int toWriteIn)
+char *broadcast_serialise(void *data)
 {
     broadcast_t *broadcast = (broadcast_t *) data;
-
-    return dprintf(toWriteIn, "message %d, %s\n", broadcast->direction,
+    int size = snprintf(NULL, 0, "message %d, %s\n", broadcast->direction,
         broadcast->message);
+    char *rsp = calloc(size + 1, sizeof(char));
+
+    snprintf(rsp, size + 1, "message %d, %s\n", broadcast->direction,
+        broadcast->message);
+    return rsp;
 }
 
 int broadcast_unserialise(char **args, void **arg)

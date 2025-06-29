@@ -1,10 +1,16 @@
 #include <stdio.h>
 #include "commands/enw.h"
 
-int enw_serialise(void *data, int toWriteIn)
+char *enw_serialise(void *data)
 {
     enw_t *enw = (enw_t *) data;
+    int size = snprintf(NULL, 0, "%s #%d #%d %d %d\n", ENW_NAME,
+        enw->egg->eggId, enw->playerId, enw->egg->xPosition,
+        enw->egg->yPosition);
+    char *response = calloc(size + 1, sizeof(char));
 
-    return dprintf(toWriteIn, "%s #%d #%d %d %d\n", ENW_NAME, enw->egg->eggId,
-        enw->playerId, enw->egg->xPosition, enw->egg->yPosition);
+    snprintf(response, size + 1, "%s #%d #%d %d %d\n", ENW_NAME,
+        enw->egg->eggId, enw->playerId, enw->egg->xPosition,
+        enw->egg->yPosition);
+    return response;
 }

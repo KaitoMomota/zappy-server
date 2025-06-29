@@ -5,7 +5,7 @@
 
     #define SGT_NAME "sgt"
 
-int sgt_serialise(void *, int toWriteIn);
+char *sgt_serialise(void *data);
 int sgt_unserialise(char **, void **);
 int sgt_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

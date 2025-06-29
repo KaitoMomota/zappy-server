@@ -11,6 +11,6 @@ struct enw_s {
 };
 typedef struct enw_s enw_t;
 
-int enw_serialise(void *, int toWriteIn);
+char *enw_serialise(void *);
 
 #endif /* !ENW_H_ */

@@ -1,12 +1,16 @@
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "commands/sgt.h"
 
-int sgt_serialise(void *data, int toWriteIn)
+char *sgt_serialise(void *data)
 {
     server_t *server = (server_t *) data;
+    int size = snprintf(NULL, 0, "%s %d\n", SGT_NAME, server->frequence);
+    char *result = calloc(size + 1, sizeof(char));
 
-    return dprintf(toWriteIn, "%s %d\n", SGT_NAME, server->frequence);
+    snprintf(result, size + 1, "%s %d\n", SGT_NAME, server->frequence);
+    return result;
 }
 
 int sgt_unserialise(char **command, void **)

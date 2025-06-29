@@ -7,9 +7,9 @@
 #include "commands/pdr.h"
 #include "commands/set.h"
 
-int set_serialise(void *, int toWriteIn)
+char *set_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", SET_NAME);
+    return strdup("Set\n");
 }
 
 int set_unserialise(char **str, void **data)

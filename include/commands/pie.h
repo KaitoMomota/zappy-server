@@ -13,6 +13,6 @@ struct pie_s {
 };
 typedef struct pie_s pie_t;
 
-int pie_serialise(void *, int toWriteIn);
+char *pie_serialise(void *data);
 
 #endif /* !PIE_H_ */

@@ -15,9 +15,14 @@ login_info_t *create_login_info(server_t *server)
     return info;
 }
 
-int login_serialise(void *data, int toWriteIn)
+char *login_serialise(void *data)
 {
     login_info_t *map = (login_info_t *) data;
+    int size = snprintf(NULL, 0, "%d\n%d %d\n", map->clientNum, map->x,
+        map->y);
+    char *response = calloc(size + 1, sizeof(char));
 
-    return dprintf(toWriteIn, "%d\n%d %d\n", map->clientNum, map->x, map->y);
+    snprintf(response, size + 1, "%d\n%d %d\n", map->clientNum, map->x,
+        map->y);
+    return response;
 }

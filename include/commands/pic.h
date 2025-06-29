@@ -5,6 +5,6 @@
 
     #define PIC_NAME "pic"
 
-int pic_serialise(void *, int toWriteIn);
+char *pic_serialise(void *data);
 
 #endif /* !PIC_H_ */

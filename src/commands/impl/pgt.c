@@ -1,10 +1,15 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "commands/pgt.h"
 
-int pgt_serialise(void *data, int toWriteIn)
+char *pgt_serialise(void *data)
 {
     pgt_t *pgt = (pgt_t *) data;
-
-    return dprintf(toWriteIn, "%s #%d %d\n", PGT_NAME, pgt->client->id,
+    int size = snprintf(NULL, 0, "%s #%d %d\n", PGT_NAME, pgt->client->id,
         item_to_id(pgt->item));
+    char *response = calloc(size + 1, sizeof(char));
+
+    snprintf(response, size + 1, "%s #%d %d\n", PGT_NAME, pgt->client->id,
+            item_to_id(pgt->item));
+    return response;
 }

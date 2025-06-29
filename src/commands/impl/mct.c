@@ -2,9 +2,9 @@
 #include <string.h>
 #include <stdio.h>
 
-int mct_serialise(void *, int toWriteIn)
+char *mct_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", MCT_NAME);
+    return strdup("MCT");
 }
 
 int mct_unserialise(char **command, void **)

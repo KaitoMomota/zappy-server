@@ -37,11 +37,17 @@ static char *create_client_list(incantation_command_t *command)
     return clientList;
 }
 
-int pic_serialise(void *data, int toWriteIn)
+char *pic_serialise(void *data)
 {
     incantation_command_t *command = (incantation_command_t *) data;
     char *createList = create_client_list(command);
+    int size = snprintf(NULL, 0, "%s %d %d %d %s\n", PIC_NAME,
+        command->xLocation, command->yLocation, command->evolutionIndex + 2,
+        createList);
+    char *response = calloc(size + 1, sizeof(char));
 
-    return dprintf(toWriteIn, "%s %d %d %d %s\n", PIC_NAME, command->xLocation,
-        command->yLocation, command->evolutionIndex + 2, createList);
+    snprintf(response, size + 1, "%s %d %d %d %s\n", PIC_NAME,
+        command->xLocation, command->yLocation, command->evolutionIndex + 2,
+        createList);
+    return response;
 }

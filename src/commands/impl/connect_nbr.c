@@ -1,12 +1,16 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "commands/connect_nbr.h"
 
-int connect_nbr_serialise(void *data, int toWriteIn)
+char *connect_nbr_serialise(void *data)
 {
     team_t *team = (team_t *) data;
+    int size = snprintf(NULL, 0, "%d\n", team->remainingConnections);
+    char *response = calloc(size + 1, sizeof(char));
 
-    return dprintf(toWriteIn, "%d\n", team->remainingConnections);
+    snprintf(response, size + 1, "%d\n", team->remainingConnections);
+    return response;
 }
 
 int connect_nbr_unserialise(char **commandLine, void **)

@@ -4,9 +4,9 @@
 #include <stdio.h>
 #include <string.h>
 
-int forward_serialise(void *, int toWriteIn)
+char *forward_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", FORWARD_NAME);
+    return strdup("Forward\n");
 }
 
 int forward_unserialise(char **commandLine, void **)

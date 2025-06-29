@@ -1,7 +1,9 @@
-#include "commands/suc.h"
+#include "commands/suc.h"*
+#include <string.h>
 #include <stdio.h>
 
-int suc_serialise(void *, int toWriteIn)
+char *suc_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", SUC_NAME);
+    return strdup("suc\n");
 }
+

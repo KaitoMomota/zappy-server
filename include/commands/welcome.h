@@ -5,7 +5,7 @@
 
     #define WELCOME_NAME "WELCOME"
 
-int welcome_serialise(void *, int toWriteIn);
+char *welcome_serialise(void *);
 int welcome_execute(void *, poll_manager_t *, server_t *, client_target_t *);
 
 #endif /* !WELCOME_H_ */

@@ -5,7 +5,7 @@
 
     #define MSZ_NAME "msz"
 
-int msz_serialise(void *, int toWriteIn);
+char *msz_serialise(void *data);
 int msz_unserialise(char **, void **);
 int msz_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);

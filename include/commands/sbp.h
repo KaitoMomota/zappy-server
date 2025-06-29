@@ -3,6 +3,6 @@
 
     #define SBP_NAME "sbp"
 
-int sbp_serialise(void *, int toWriteIn);
+char *sbp_serialise(void *);
 
 #endif /* !SBP_H_ */

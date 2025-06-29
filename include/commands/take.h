@@ -6,7 +6,7 @@
     #define TAKE_TIME 7
     #define TAKE_NAME "Take"
 
-int take_serialise(void *, int toWriteIn);
+char *take_serialise(void *);
 int take_unserialise(char **, void **);
 int take_execute(void *, poll_manager_t *, server_t *, client_target_t *);
 

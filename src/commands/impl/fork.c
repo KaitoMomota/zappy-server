@@ -6,9 +6,9 @@
 #include <stdio.h>
 #include <string.h>
 
-int fork_serialise(void *, int toWriteIn)
+char *fork_serialise(void *)
 {
-    return dprintf(toWriteIn, "%s\n", FORK_NAME);
+    return strdup("Fork\n");
 }
 
 int fork_unserialise(char **commandLine, void **)

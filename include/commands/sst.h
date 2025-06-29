@@ -10,7 +10,7 @@ struct sst_s {
 };
 typedef struct sst_s sst_t;
 
-int sst_serialise(void *, int toWriteIn);
+char *sst_serialise(void *data);
 int sst_unserialise(char **, void **);
 int sst_execute(void *, poll_manager_t *, server_t *,
     client_target_t *);
