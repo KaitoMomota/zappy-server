@@ -14,6 +14,8 @@ static int str_contains(char *str, char c)
 
 static char get_last_char(char *str)
 {
+    if (!*str)
+        return 0;
     return str[strlen(str) - 1];
 }
 

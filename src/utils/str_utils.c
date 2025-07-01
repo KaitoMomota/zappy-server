@@ -26,5 +26,7 @@ char *strjoin(char *dest, char *src)
 
 int is_last_char(char *str, char c)
 {
+    if (!*str)
+        return 0;
     return str[strlen(str) - 1] == c;
 }

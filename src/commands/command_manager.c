@@ -16,6 +16,8 @@ static void send_eggs(poll_manager_t *pm, server_t *server)
 
     for (team_t **teams = server->teams; *teams; teams++) {
         for (egg_t *egg = (*teams)->eggs; egg; egg = egg->next) {
+            if (egg->socketId != -1)
+                continue;
             enw = malloc(sizeof(enw_t));
             enw->playerId = -1;
             enw->egg = egg;
@@ -157,6 +159,8 @@ int write_commands(client_target_t *target)
 
     writtenChars = write(client->socketId, client->sendBuffer.buffer,
         strlen(client->sendBuffer.buffer));
+    if (writtenChars <= 0)
+        return 0;
     client->sendBuffer.buffer += writtenChars;
     reset_buffer(&client->sendBuffer);
     return 1;

@@ -1,0 +1,4 @@
+*.o
+/zappy_server
+vgcore.*
+.vscode

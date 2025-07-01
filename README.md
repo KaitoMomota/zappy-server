@@ -1,8 +1,46 @@
-# Server
+# Zappy Server
 
-# Features
+The server of Zappy, a multiplayer network game we made as a team. AI players live on a small planet shaped like a torus, gather resources, lay eggs to bring in teammates and perform rituals to level up. The first team to get 6 players to the max level wins, and a graphical client shows everything live.
 
-# Command System
+I wrote the whole server, in C, with no external library.
+
+- one `poll()` loop, no threads
+- a timed event system for actions, hunger and resource spawning
+- a generic command system shared by the AI and the GUI protocols
+- partial reads are buffered, so a command can arrive one byte at a time
+- at most 10 pending commands per player
+- dead players get told they're dead, and the GUI gets the winning team before the server closes
+
+## Team
+
+| | |
+| --- | --- |
+| Server | [KaitoMomota](https://github.com/KaitoMomota) |
+| Graphical client | [ManiGillier](https://github.com/ManiGillier), [Boo-cher](https://github.com/Boo-cher) |
+| AI | [hugopoggetti](https://github.com/hugopoggetti) |
+
+## Build
+
+Linux, gcc:
+
+```sh
+make
+./zappy_server -p <port> -x <width> -y <height> -n <team1> <team2> ... -c <clients> -f <freq>
+```
+
+| Option | |
+| --- | --- |
+| `-p` | port |
+| `-x`, `-y` | map size (10 minimum) |
+| `-n` | team names |
+| `-c` | players allowed per team at the start |
+| `-f` | game speed, from 1 to 10000 |
+
+You can try it with `nc localhost <port>`, then send a team name.
+
+## How it works
+
+### Command System
 
 ```C
 struct command_s {
@@ -27,11 +65,11 @@ If unserialise returns 0 then the command arguments were invalid. If it returns 
 - packetId: A unique ID for each packet
 - executeTime: How many ticks should the command take to be executed.
 
-# Command Definition:
+### Command Definition
 
 All commands should be defined in `command_list.h`, and their packetId MUST be defined in `command.h`
 
-# Execution System:
+### Execution System
 
 For a command to be executed, it is first getting unserialised
 If unserialised returns 0, the command is not getting executed
@@ -40,7 +78,7 @@ If unserialised returns 1, the resulting `data` of the function is then used in 
 N.B: `unserialise` can return 1 without setting `data` to anything.
 `execute` then MUST not use `data` as it is `NULL`.
 
-# Send System:
+### Send System
 
 In order to send a command, we use this function
 
@@ -58,7 +96,7 @@ used to change the client flags into `POLLIN | POLLOUT` when something is being 
 
 When a "send buffer" of a client is empty, its flag is getting set back to `POLLIN` only.
 
-# Event System:
+### Event System
 
 Each client and the server has an `EventQueue`
 
@@ -159,26 +197,3 @@ void events_execute(event_queue_manager_t *eventManager,
 ```
 
 The `eventMethod` of the event is then invoked.
-
-# How to use:
-
-```
-make zappy_server ; ./zappy_server -p port -x width -y height -n name1 name2 ... -c clientsNb -f freq
-```
-
-**-p-**: The port where the server should open
-**-x**: The width of the map (minimum 10)
-**-y**: The height of the map (minimum 10)
-**-n**: Name of the teams (minimum 1)
-**-c**: How many clients per team are authorized at the beginning of the game (minimum 1)
-**-f**: Frequency of the server, determines the game's speed. (minimum 1) (maximum 10000)
-
-# Good Things we have:
-
-- WE ARE CHECKING FOR WRITE AND READ RESULTS !!!
-- BUFFER MANAGEMENT WORKS (You can send F then o then r then w then a then r then d and \n and it would consider it as "Forward\n" and execute it !)
-- You can not send more than 10 commands !
-- WE send "Dead" to a player that is dead.
-- WE send the name of the winning team to the GUI before closing the server
-
-:D

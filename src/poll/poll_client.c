@@ -54,7 +54,8 @@ static int poll_send_client_commands(poll_manager_t *pollManager,
 {
     client_t *client = clientTarget->client;
 
-    write_commands(clientTarget);
+    if (!write_commands(clientTarget))
+        return 0;
     if (!(*client->sendBuffer.buffer))
         poll_edit_client_flags(pollManager, client, POLLIN);
     return 1;
@@ -83,7 +84,7 @@ int poll_client(poll_manager_t *pollManager, server_t *server,
 
     if (clientEvent->event & POLLIN) {
         readedChars = read(clientEvent->client->socketId, readBuffer,
-            BUFFER_SIZE);
+            BUFFER_SIZE - 1);
         if (readedChars == 0 || readedChars == -1)
             return 0;
         send_appropriate_response(server, clientEvent->client,
@@ -91,6 +92,6 @@ int poll_client(poll_manager_t *pollManager, server_t *server,
             server, &trgt, readBuffer));
     }
     if (clientEvent->event & POLLOUT)
-        poll_send_client_commands(pollManager, &trgt);
+        rsp = poll_send_client_commands(pollManager, &trgt);
     return rsp;
 }

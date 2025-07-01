@@ -27,6 +27,8 @@ static void execute_queue(event_queue_t *eventQueue,
     for (event_t *event = eventQueue->event; event; event = event->next) {
         if (event->executeIn <= 0)
             event->eventMethod(&event->data, pm, server, clients);
+        if (eventQueue->isBlocked)
+            return;
         if (event->executeIn <= 0 && event->data.eventType != ETERNAL)
             remove_event_from_queue(eventQueue, event);
         if (event->executeIn <= 0 && event->data.eventType == ETERNAL)

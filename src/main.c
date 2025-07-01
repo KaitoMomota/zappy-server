@@ -38,7 +38,7 @@ static int destroy_server(server_t *server, poll_manager_t *pm,
     (void) clients;
     (void) pm;
     if (server->winningTeam) {
-        printf("The winning team is: %s, GG WP :D ! :3 >\\<\n",
+        printf("The winning team is: %s\n",
             server->winningTeam->teamName);
     }
     return 0;
